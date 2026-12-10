@@ -392,14 +392,11 @@
   .consult-form .pill { justify-self: center; margin-top: 8px; }
   .contact-box .addr { display: block; margin-top: 14px; color: var(--muted); font-size: .95rem; }
   .contact-box .addr a { color: var(--green); font-weight: 600; }
-  /* Donate page: candle, two sponsor cards, Jotform opens underneath */
+  /* Donate page: handshake, two sponsor cards, quiet giving, Jotform opens underneath */
   .give-head { text-align: center; padding: 26px 20px 130px; }
   .give-head p { max-width: 35em; margin: 16px auto 0; font-size: 1.08rem; }
-  .candle { display: block; width: 84px; height: 112px; margin: 0 auto 14px; }
-  .candle .halo { transform-origin: 42px 34px; animation: halo 3.2s ease-in-out infinite; }
-  .candle .flame { transform-origin: 42px 50px; animation: flame 1.9s ease-in-out infinite; }
-  @keyframes halo { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
-  @keyframes flame { 0%, 100% { transform: rotate(-1.5deg) scaleY(1); } 50% { transform: rotate(2deg) scaleY(1.06); } }
+  .shake { display: block; width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; font-size: 52px; line-height: 96px; text-align: center; background: radial-gradient(circle, rgba(242,193,78,.38), rgba(242,193,78,0) 70%); animation: shake-glow 3.2s ease-in-out infinite; }
+  @keyframes shake-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,193,78,0); } 50% { box-shadow: 0 0 36px 4px rgba(242,193,78,.25); } }
   #sponsor { padding: 0 0 80px; }
   .gives { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: -86px auto 0; }
   .give { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 36px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; box-shadow: 0 24px 50px -34px rgba(22,35,29,.5); }
@@ -409,22 +406,42 @@
   .give .per { color: var(--muted); font-size: .95rem; }
   .give p { color: var(--muted); margin: 14px 0 24px; max-width: 20em; }
   .give .pill { margin-top: auto; }
+  .quiet { max-width: 900px; margin: 24px auto 0; background: var(--sand); border-radius: var(--r); padding: 32px 36px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: center; }
+  .quiet h2 { font-size: 2rem; }
+  .quiet p { color: var(--muted); margin: 10px 0 0; }
+  .amounts { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .amounts legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: .92rem; }
+  .amt-chip { position: relative; }
+  .amt-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .amt-chip span { display: block; min-width: 74px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-align: center; font-weight: 600; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+  .amt-chip input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .amt-chip input:focus-visible + span, .amt-other:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+  .amt-other { display: flex; align-items: center; gap: 4px; flex: 1 1 150px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+  .amt-other.on { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+  .amt-other b { color: var(--muted); font-weight: 600; }
+  .amt-other input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-weight: 600; padding: 11px 0; color: var(--ink); }
+  .quiet .pill { margin-top: 18px; }
+  .quiet .err { color: #a33b2b; font-size: .88rem; margin: 10px 0 0; }
   .give-form { max-width: 900px; margin: 28px auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; scroll-margin-top: 16px; }
   .give-form iframe { display: block; width: 100%; height: 1150px; border: 0; }
   .give-form .alt { text-align: center; margin: 0; padding: 14px 20px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
   .give-form .alt a { color: var(--green); font-weight: 600; text-decoration: underline; }
   @media (max-width: 640px) {
     .give-head { padding: 12px 20px 108px; }
-    .candle { width: 66px; height: 88px; margin-bottom: 10px; }
+    .shake { width: 76px; height: 76px; font-size: 42px; line-height: 76px; margin-bottom: 10px; }
     .give-head p { font-size: 1rem; }
     .gives { grid-template-columns: 1fr; gap: 16px; margin-top: -80px; }
     .give { padding: 26px 22px; }
     .give .amt { font-size: 3.4rem; margin-top: 10px; }
     .give p { margin: 10px 0 18px; }
+    .quiet { grid-template-columns: 1fr; gap: 18px; padding: 26px 22px; text-align: center; }
+    .amounts { justify-content: center; }
+    .amounts legend { width: 100%; }
+    .amt-chip span { min-width: 64px; }
   }
-  @media (prefers-reduced-motion: reduce) { .candle .halo, .candle .flame { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
 </style>
-<script src="assets/track.js?v=3" defer></script>
+<script src="assets/track.js?v=4" defer></script>
 </head>
 <body>
 
@@ -454,14 +471,14 @@
       <a href="index.html#signup"><b>Join the free email list</b></a>
     </div>
     <div class="page-head give-head">
-      <svg class="candle" viewBox="0 0 84 112" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#f2c14e" stop-opacity=".65"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="42" cy="34" r="33" fill="url(#glow)"/><rect x="27" y="56" width="30" height="56" rx="5" fill="#fbf8f1"/><path d="M42 57v-8" stroke="#5e6a63" stroke-width="2"/><g class="flame"><path d="M42 12c7 11 11 17 11 25a11 13 0 0 1-22 0c0-8 4-14 11-25z" fill="#f2c14e"/><path d="M42 28c4 6 5 9 5 13a5 7 0 0 1-10 0c0-4 1-7 5-13z" fill="#fff6dc"/></g></svg>
+      <span class="shake" aria-hidden="true">🤝</span>
       <h1>Partner with <em>Chinuch LifeLines</em></h1>
       <p>Help us keep the daily parenting tips from Rabbi Dov Brezak coming. Sponsor a day or a whole week, in memory of a loved one, in honor of someone special, or for the success of a simcha or a cause.</p>
     </div>
   </div>
 </div>
 
-<!-- Sponsor forms live in Jotform: "Sponsor a Daily Tip" and "Sponsor a Week of Tips" -->
+<!-- Forms live in Jotform: "Sponsor a Daily Tip", "Sponsor a Week of Tips" and "General Donation" -->
 <section id="sponsor">
   <div class="wrap">
     <div class="gives">
@@ -478,6 +495,24 @@
         <a class="pill pill-cta pill-lg" data-form="263431278557060" href="https://form.jotform.com/263431278557060" aria-label="Sponsor a week of tips, $500">Sponsor now</a>
       </div>
     </div>
+    <div class="quiet">
+      <div>
+        <h2>Give <em>quietly</em></h2>
+        <p>Prefer to give without recognition? Make a general donation that keeps the daily tips coming. No name or dedication is announced.</p>
+      </div>
+      <form id="quiet-form" novalidate>
+        <fieldset class="amounts">
+          <legend>Choose an amount</legend>
+          <label class="amt-chip"><input type="radio" name="amt" value="18"><span>$18</span></label>
+          <label class="amt-chip"><input type="radio" name="amt" value="36" checked><span>$36</span></label>
+          <label class="amt-chip"><input type="radio" name="amt" value="72"><span>$72</span></label>
+          <label class="amt-chip"><input type="radio" name="amt" value="144"><span>$144</span></label>
+          <label class="amt-other"><b>$</b><input id="amt-other" type="number" inputmode="decimal" min="1" step="any" placeholder="Other amount" aria-label="Other amount in dollars"></label>
+        </fieldset>
+        <p class="err" id="amt-err" role="alert" hidden>Please enter an amount of $1 or more.</p>
+        <button class="pill pill-cta pill-lg" data-form="263435876226061" data-href="https://form.jotform.com/263435876226061">Donate</button>
+      </form>
+    </div>
     <div class="give-form" id="give-form" tabindex="-1" hidden></div>
   </div>
 </section>
@@ -493,23 +528,43 @@
   </div>
 </footer>
 <script>
-/* "Sponsor now" opens the Jotform on this page; without JavaScript the link opens Jotform itself */
+/* "Sponsor now" and "Donate" open the Jotform on this page; without JavaScript the sponsor links open Jotform itself */
 (function () {
   var box = document.getElementById('give-form'), open = null;
-  document.querySelectorAll('[data-form]').forEach(function (a) {
+  function show(btn, url) {
+    if (open !== url) {
+      open = url;
+      box.innerHTML = '<iframe allow="payment" src="' + url + '"></iframe><p class="alt">Form not loading? <a target="_blank" rel="noopener" href="' + url + '">Open it in a new page</a></p>';
+      box.firstChild.title = btn.closest('.give, .quiet').querySelector('h2').textContent;
+      document.querySelectorAll('.give').forEach(function (g) { g.classList.toggle('on', g.contains(btn)); });
+    }
+    box.hidden = false;
+    box.focus({ preventScroll: true });
+    box.scrollIntoView();
+  }
+  document.querySelectorAll('a[data-form]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      if (open !== a.dataset.form) {
-        open = a.dataset.form;
-        box.innerHTML = '<iframe allow="payment" src="' + a.href + '"></iframe><p class="alt">Form not loading? <a target="_blank" rel="noopener" href="' + a.href + '">Open it in a new page</a></p>';
-        box.firstChild.title = a.closest('.give').querySelector('h2').textContent;
-        document.querySelectorAll('.give').forEach(function (g) { g.classList.toggle('on', g.contains(a)); });
-      }
-      box.hidden = false;
-      box.focus({ preventScroll: true });
-      box.scrollIntoView();
+      show(a, a.href);
     });
+  });
+  // Give quietly: the chosen amount is filled in on the Jotform
+  var qf = document.getElementById('quiet-form'), other = document.getElementById('amt-other'), err = document.getElementById('amt-err');
+  other.addEventListener('input', function () {
+    qf.querySelectorAll('input[name=amt]').forEach(function (r) { r.checked = false; });
+    other.parentNode.classList.add('on'); err.hidden = true;
+  });
+  qf.addEventListener('change', function (e) {
+    if (e.target.name === 'amt') { other.value = ''; other.parentNode.classList.remove('on'); err.hidden = true; }
+  });
+  qf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = qf.querySelector('input[name=amt]:checked'), amt = r ? r.value : other.value.trim();
+    var n = Math.round(parseFloat(amt) * 100) / 100;
+    if (!(n >= 1)) { err.hidden = false; other.focus(); return; }
+    var btn = qf.querySelector('[data-form]');
+    show(btn, btn.dataset.href + '?q5_payment3[price]=' + n);
   });
   // Jotform reports its height, so the form never scrolls inside a box
   addEventListener('message', function (e) {
