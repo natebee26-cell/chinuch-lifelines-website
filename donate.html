@@ -441,7 +441,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
 </style>
-<script src="assets/track.js?v=5" defer></script>
+<script src="assets/track.js?v=6" defer></script>
 </head>
 <body>
 
@@ -487,25 +487,25 @@
         <h2>Sponsor a Daily Tip</h2>
         <div class="amt">$100</div><div class="per">for one day</div>
         <p>Your name or dedication is featured on one day's tip.</p>
-        <a class="pill pill-cta pill-lg" data-form="263431324250042" href="https://form.jotform.com/263431324250042" aria-label="Sponsor a daily tip, $100">Sponsor now</a>
+        <a class="pill pill-cta pill-lg" data-form="263441471071047" href="https://form.jotform.com/263441471071047" aria-label="Sponsor a daily tip, $100">Sponsor now</a>
       </div>
       <div class="give">
         <h2>Sponsor a Week of Tips</h2>
         <div class="amt">$500</div><div class="per">for one week</div>
         <p>Your name or dedication is featured on every tip for a full week.</p>
-        <a class="pill pill-cta pill-lg" data-form="263431278557060" href="https://form.jotform.com/263431278557060" aria-label="Sponsor a week of tips, $500">Sponsor now</a>
+        <a class="pill pill-cta pill-lg" data-form="263441367750055" href="https://form.jotform.com/263441367750055" aria-label="Sponsor a week of tips, $500">Sponsor now</a>
       </div>
       <div class="give">
         <h2>Sponsor a Month of Tips</h2>
         <div class="amt">$1,800</div><div class="per">for one month</div>
         <p>Your name or dedication is featured on every tip for a full month.</p>
-        <a class="pill pill-cta pill-lg" data-form="263436787293067" href="https://form.jotform.com/263436787293067" aria-label="Sponsor a month of tips, $1,800">Sponsor now</a>
+        <a class="pill pill-cta pill-lg" data-form="263440668687067" href="https://form.jotform.com/263440668687067" aria-label="Sponsor a month of tips, $1,800">Sponsor now</a>
       </div>
       <div class="give">
         <h2>Sponsor a Video Production</h2>
         <div class="amt">$720</div><div class="per">for one video</div>
         <p>Your dedication will be the only name on that video.</p>
-        <a class="pill pill-cta pill-lg" data-form="263436683881065" href="https://form.jotform.com/263436683881065" aria-label="Sponsor a video production, $720">Sponsor now</a>
+        <a class="pill pill-cta pill-lg" data-form="263440600628048" href="https://form.jotform.com/263440600628048" aria-label="Sponsor a video production, $720">Sponsor now</a>
       </div>
     </div>
     <div class="quiet">
@@ -523,7 +523,7 @@
           <label class="amt-other"><b>$</b><input id="amt-other" type="number" inputmode="decimal" min="18" step="any" placeholder="Other amount" aria-label="Other amount in dollars"></label>
         </fieldset>
         <p class="err" id="amt-err" role="alert" hidden>Please enter an amount of $18 or more.</p>
-        <button class="pill pill-cta pill-lg" data-form="263435876226061" data-href="https://form.jotform.com/263435876226061">Donate</button>
+        <button class="pill pill-cta pill-lg" data-form="263441152490048" data-href="https://form.jotform.com/263441152490048">Donate</button>
       </form>
     </div>
     <div class="give-form" id="give-form" tabindex="-1" hidden></div>
@@ -577,7 +577,7 @@
     var n = Math.round(parseFloat(amt) * 100) / 100;
     if (!(n >= 18)) { err.hidden = false; other.focus(); return; }
     var btn = qf.querySelector('[data-form]');
-    show(btn, btn.dataset.href + '?q5_payment3[price]=' + n);
+    show(btn, btn.dataset.href + '?myProducts[price]=' + n);
   });
   // Jotform reports its height, so the form never scrolls inside a box
   addEventListener('message', function (e) {

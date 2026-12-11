@@ -32,6 +32,8 @@ posthog.init('phc_qAaCJG8D3WqSuaPc2SvsgXEy3zPe7giEopGRmeMkZRp3', {
     '231416619584158': 'buy_course', '230432297151147': 'donate',
     '263431324250042': 'donate', '263431278557060': 'donate', '263435876226061': 'donate',
     '263436787293067': 'donate', '263436683881065': 'donate',
+    '263441471071047': 'donate', '263441367750055': 'donate', '263440668687067': 'donate',
+    '263440600628048': 'donate', '263441152490048': 'donate',
     '210261250258445': 'membership', '263077443557060': 'membership',
     '263076885508065': 'book_appointment', '263077212878060': 'mentor_training'
   };
