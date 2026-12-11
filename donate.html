@@ -520,9 +520,9 @@
           <label class="amt-chip"><input type="radio" name="amt" value="36" checked><span>$36</span></label>
           <label class="amt-chip"><input type="radio" name="amt" value="72"><span>$72</span></label>
           <label class="amt-chip"><input type="radio" name="amt" value="144"><span>$144</span></label>
-          <label class="amt-other"><b>$</b><input id="amt-other" type="number" inputmode="decimal" min="18" step="any" placeholder="Other amount" aria-label="Other amount in dollars"></label>
+          <label class="amt-other"><b>$</b><input id="amt-other" type="number" inputmode="decimal" min="1" step="any" placeholder="Other amount" aria-label="Other amount in dollars"></label>
         </fieldset>
-        <p class="err" id="amt-err" role="alert" hidden>Please enter an amount of $18 or more.</p>
+        <p class="err" id="amt-err" role="alert" hidden>Please enter an amount.</p>
         <button class="pill pill-cta pill-lg" data-form="263441152490048" data-href="https://form.jotform.com/263441152490048">Donate</button>
       </form>
     </div>
@@ -575,7 +575,7 @@
     e.preventDefault();
     var r = qf.querySelector('input[name=amt]:checked'), amt = r ? r.value : other.value.trim();
     var n = Math.round(parseFloat(amt) * 100) / 100;
-    if (!(n >= 18)) { err.hidden = false; other.focus(); return; }
+    if (!(n > 0)) { err.hidden = false; other.focus(); return; }
     var btn = qf.querySelector('[data-form]');
     show(btn, btn.dataset.href + '?myProducts[price]=' + n);
   });
