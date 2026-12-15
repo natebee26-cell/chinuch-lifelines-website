@@ -185,8 +185,8 @@
         </div>
       </div>
       <div class="ap-sum-row ap-tiphost" id="sum-visitors" tabindex="0"><span>People visited <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="behavior" data-field="users" data-where="kind=total" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="visittip" data-source="behavior"></div></div>
-      <div class="ap-sum-row ap-tiphost" id="sum-sales" tabindex="0"><span>Sales <small>since Nov 8</small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinars_sold webinar_revenue"></div></div>
-      <div class="ap-sum-row ap-tiphost" id="sum-signups" tabindex="0"><span>Free sign-ups <small>since Nov 8</small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
+      <div class="ap-sum-row ap-tiphost" id="sum-sales" tabindex="0"><span>Sales <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinars_sold webinar_revenue"></div></div>
+      <div class="ap-sum-row ap-tiphost" id="sum-signups" tabindex="0"><span>Free sign-ups <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
     </div>
   </header>
 
@@ -218,18 +218,19 @@
       </div>
 
       <div class="ap-card ap-square ap-gold" id="sales-signups">
-        <p class="ap-kicker ap-k-gold">Sales &amp; sign-ups · since Nov 8</p>
+        <p class="ap-kicker ap-k-gold">Sales &amp; sign-ups · <span data-draw="range">—</span></p>
+        <p class="ap-tile-n ap-since" data-draw="salesince" data-source="forms_new" hidden></p>
         <div class="ap-pair">
           <div class="ap-tiphost ap-tip-l" id="card-sales" tabindex="0"><b class="ap-big dash-skeleton" data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders">—</b><p class="ap-big-l">sales <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinars_sold webinar_revenue"></div></div>
           <div class="ap-tiphost ap-tip-l" id="card-signups" tabindex="0"><b class="ap-big ap-big-teal dash-skeleton" data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups">—</b><p class="ap-big-l">free sign-ups <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
         </div>
         <p class="ap-list-h">What was purchased</p>
         <div class="ap-list" data-draw="buylist" data-source="purchases"></div>
-        <p class="ap-list-h" style="margin-top:1rem;">Webinars sold</p>
+        <p class="ap-list-h" style="margin-top:1rem;">Webinars sold · since Nov 8</p>
         <div class="ap-list" data-draw="websold" data-source="webinars_sold"></div>
         <p class="ap-empty" data-empty="webinars_sold" hidden>No webinars sold yet.</p>
         <div class="ap-total" id="money-in"><span>Total money in from webinars</span><b class="dash-skeleton" data-draw="val" data-fmt="usd" data-source="webinar_revenue" data-field="value" data-where="metric=revenue">—</b></div>
-        <p class="ap-tile-n">Updated every night at midnight from Jotform.</p>
+        <p class="ap-tile-n">Webinar list from Jotform, updated twice a day.</p>
         <p class="ap-list-h" style="margin-top:1rem;">What people signed up for</p>
         <div class="ap-list" data-draw="signlist" data-source="signups"></div>
         <div class="ap-mini ap-mini-2">
@@ -307,7 +308,7 @@
   <!-- ALL FORMS -->
   <section class="ap-sec ap-sales" id="sales">
     <h2 class="ap-h2">All forms &amp; sign-ups</h2>
-    <p class="ap-sub">Every Jotform submission, free and paid, since November 8.</p>
+    <p class="ap-sub">Every Jotform submission, free and paid · <span data-draw="range">—</span>.</p>
     <div class="ap-grid" style="margin-top:0;">
       <div class="ap-card" id="by-goal">
         <h3>Sign-ups by goal</h3>
@@ -316,7 +317,7 @@
       </div>
       <div class="ap-card" id="forms">
         <h3>Every form</h3>
-        <p class="ap-note">Submissions since Nov 8, most first.</p>
+        <p class="ap-note">Submissions in the chosen time range, most first.</p>
         <div class="ap-tablebox">
           <table class="ap-table" data-source="forms_new" data-row-key="title">
             <thead><tr><th data-field="title">Form</th><th data-field="submissions" class="r">Submissions</th></tr></thead>
@@ -328,12 +329,14 @@
   </section>
 
   <p class="ap-foot" id="cl-updated"></p>
-  <p class="ap-foot">Visitor numbers come from PostHog tracking on the website, which started on November 8, 2026, and follow the time range you pick. Sales and sign-ups come from Jotform and always count from November 8, 2026.</p>
+  <p class="ap-foot">Visitor numbers come from PostHog tracking on the website. Sales and sign-ups come from Jotform form totals, saved twice a day. Both follow the time range you pick. The webinar list counts from November 8, 2026.</p>
 </div></div>
 
 <script>
   const fmt = d3.format(',');
   const dur = (s) => { s = Math.round(Number(s) || 0); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+  window.apPick = (rows) => (rows.length && rows[0].days !== undefined ? rows.filter((r) => r.days === (Number(dash.params().days) || 30)) : rows);
+  window.apWords = { 1: 'last 24 hours', 7: 'last 7 days', 30: 'last 30 days', 90: 'last 90 days' };
   window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
 
   // ---------- PostHog answer → rows ----------
@@ -374,13 +377,10 @@
 
   // ---------- calculations ----------
   dash.calc('forms_new', {
-    title: 'Form submissions since Nov 8',
-    description: 'Each form’s total minus its total at the start of November 8, 2026, when counting started.',
-    inputs: ['forms'],
-    fn: (forms) => {
-      const startCounts = { '263077443557060': 0, '263077390663059': 2, '263077212878060': 0, '263076885508065': 0, '230432297151147': 25, '230362417357151': 16, '223375686576168': 9, '223302609319148': 12, '223105093965153': 303, '220482408499362': 377, '212272429144047': 195, '211633469291458': 1337, '210261250258445': 140, '231416619584158': 41, '210402613239444': 247 };
-      return forms.map((f) => ({ id: f.id, title: f.title, submissions: Math.max(0, f.submissions - (startCounts[f.id] || 0)) }));
-    },
+    title: 'Form submissions per time range',
+    description: 'For each time range: each form’s total now minus its total at the saved run closest to the start of the range (worked out twice a day from Jotform totals).',
+    inputs: ['form_ranges'],
+    fn: (form_ranges) => form_ranges.map((r) => ({ days: Number(r.days), id: String(r.id), title: String(r.title), submissions: Number(r.submissions) || 0, since: String(r.since || '') })),
   });
 
   dash.calc('visit_kpis', {
@@ -458,8 +458,8 @@
         '263077212878060': 'Mentor training', '263076885508065': 'Appointments (consultation)',
       };
       const s = {};
-      forms_new.forEach((f) => { const p = products[f.id]; if (p) s[p] = (s[p] || 0) + f.submissions; });
-      return Object.entries(s).map(([product, orders]) => ({ product, orders })).sort((a, b) => b.orders - a.orders);
+      forms_new.forEach((f) => { const p = products[f.id] || (/donat/i.test(f.title) ? 'Donations' : null); if (p) { const k = f.days + '|' + p; s[k] = (s[k] || 0) + f.submissions; } });
+      return Object.entries(s).map(([k, orders]) => ({ days: Number(k.split('|')[0]), product: k.slice(k.indexOf('|') + 1), orders })).sort((a, b) => b.orders - a.orders);
     },
   });
 
@@ -467,7 +467,7 @@
     title: 'Total sales',
     description: 'All submissions of the paid order forms.',
     inputs: ['purchases'],
-    fn: (purchases) => [{ metric: 'orders', value: purchases.reduce((s, r) => s + r.orders, 0) }],
+    fn: (purchases) => [1, 7, 30, 90].map((days) => ({ days, metric: 'orders', value: purchases.filter((r) => r.days === days).reduce((s, r) => s + r.orders, 0) })),
   });
 
   dash.calc('signups', {
@@ -481,8 +481,8 @@
         '212272429144047': 'Ask Rabbi Brezak', '263077443557060': 'Free membership sign-up',
       };
       const s = {};
-      forms_new.forEach((f) => { const t = types[f.id]; if (t) s[t] = (s[t] || 0) + f.submissions; });
-      return Object.entries(s).map(([type, signups]) => ({ type, signups })).sort((a, b) => b.signups - a.signups);
+      forms_new.forEach((f) => { const t = types[f.id]; if (t) { const k = f.days + '|' + t; s[k] = (s[k] || 0) + f.submissions; } });
+      return Object.entries(s).map(([k, signups]) => ({ days: Number(k.split('|')[0]), type: k.slice(k.indexOf('|') + 1), signups })).sort((a, b) => b.signups - a.signups);
     },
   });
 
@@ -490,7 +490,7 @@
     title: 'Total free sign-ups',
     description: 'All submissions of the free sign-up forms.',
     inputs: ['signups'],
-    fn: (signups) => [{ metric: 'signups', value: signups.reduce((s, r) => s + r.signups, 0) }],
+    fn: (signups) => [1, 7, 30, 90].map((days) => ({ days, metric: 'signups', value: signups.filter((r) => r.days === days).reduce((s, r) => s + r.signups, 0) })),
   });
 
   dash.calc('webinar_revenue', {
@@ -512,14 +512,16 @@
     description: 'Adds up submissions of the forms behind each headline figure.',
     inputs: ['forms_new'],
     fn: (forms_new) => {
-      const n = (id) => { const f = forms_new.find((r) => r.id === id); return f ? f.submissions : 0; };
+      return [1, 7, 30, 90].flatMap((days) => {
+      const n = (id) => { const f = forms_new.find((r) => r.id === id && r.days === days); return f ? f.submissions : 0; };
       return [
         { kpi: 'webinars', value: n('210402613239444') + n('230362417357151') },
         { kpi: 'memberships', value: n('210261250258445') + n('263077443557060') },
         { kpi: 'courses', value: n('231416619584158') + n('223375686576168') + n('223302609319148') + n('263077212878060') },
         { kpi: 'consults', value: n('263076885508065') },
-        { kpi: 'donations', value: n('230432297151147') },
-      ];
+        { kpi: 'donations', value: forms_new.filter((r) => r.days === days && (r.id === '230432297151147' || /donat/i.test(r.title))).reduce((s, r) => s + r.submissions, 0) },
+      ].map((r) => ({ days, ...r }));
+      });
     },
   });
 
@@ -539,8 +541,8 @@
         '230432297151147': 'Donations',
       };
       const sums = {};
-      forms_new.forEach((f) => { const g = goals[f.id] || 'Other forms'; sums[g] = (sums[g] || 0) + f.submissions; });
-      return Object.entries(sums).map(([goal, submissions]) => ({ goal, submissions })).sort((a, b) => b.submissions - a.submissions);
+      forms_new.forEach((f) => { const g = goals[f.id] || (/donat/i.test(f.title) ? 'Donations' : 'Other forms'); const k = f.days + '|' + g; sums[k] = (sums[k] || 0) + f.submissions; });
+      return Object.entries(sums).map(([k, submissions]) => ({ days: Number(k.split('|')[0]), goal: k.slice(k.indexOf('|') + 1), submissions })).sort((a, b) => b.submissions - a.submissions);
     },
   });
 
@@ -567,7 +569,7 @@
 
   // ---------- empty-state notes ----------
   dash.onData(() => {
-    const has = (id, kind) => { const d = dash.data(id); if (d.status !== 'ok') return true; return kind ? d.data.some((r) => r.kind === kind) : d.data.length > 0; };
+    const has = (id, kind) => { const d = dash.data(id); if (d.status !== 'ok') return true; return kind ? d.data.some((r) => r.kind === kind) : window.apPick(d.data).length > 0; };
     document.querySelectorAll('[data-empty]').forEach((p) => {
       const k = p.dataset.empty;
       p.hidden = (k === 'source' || k === 'device') ? has('behavior', k) : has(k);
@@ -583,6 +585,7 @@
   const pageName = (p) => PAGE_NAMES[p] || p;
   const prettySection = (s) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
+  const pick = window.apPick;
   const skel = (el, d) => { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); };
 
   // Single values: tiles and words in sentences
@@ -593,8 +596,8 @@
     let row;
     if (el.dataset.where) {
       const pairs = el.dataset.where.split('&').map((p) => p.split('=').map(decodeURIComponent));
-      row = d.data.find((r) => pairs.every(([k, v]) => String(r[k]) === v));
-    } else row = d.data[Number(el.dataset.row || 0)];
+      row = pick(d.data).find((r) => pairs.every(([k, v]) => String(r[k]) === v));
+    } else row = pick(d.data)[Number(el.dataset.row || 0)];
     const v = row ? row[el.dataset.field] : null;
     el.textContent = v == null || v === '' ? '—' : (F[el.dataset.fmt] || F.text)(v);
   });
@@ -669,12 +672,13 @@
   dash.draw('saletip', (el) => {
     const p = dash.data('purchases'), w = dash.data('webinars_sold');
     if (p.status !== 'ok') { el.replaceChildren(tipNone('Loading…')); return; }
-    const rows = p.data.filter((r) => r.orders > 0);
-    const kids = [tipHead('What was sold · since Nov 8')];
+    const rows = pick(p.data).filter((r) => r.orders > 0);
+    const kids = [tipHead('What was sold · ' + (window.apWords[Number(dash.params().days) || 30]))];
     if (!rows.length) kids.push(tipNone('No sales yet.'));
     rows.forEach((r) => {
       kids.push(tipRow(r.product, F.int(r.orders)));
       if (r.product === 'Webinars' && w.status === 'ok' && w.data.length) {
+        kids.push(tipHead('Webinars sold · since Nov 8'));
         const sub = document.createElement('div'); sub.className = 'ap-tip-sub';
         w.data.slice().sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0)).forEach((x) => {
           const n = Number(x.sold) || 0; const $ = x.revenue_usd != null ? ' · ' + d3.format('$,.2f')(Number(x.revenue_usd)) : '';
@@ -690,16 +694,25 @@
   dash.draw('signtip', (el) => {
     const s = dash.data('signups');
     if (s.status !== 'ok') { el.replaceChildren(tipNone('Loading…')); return; }
-    const rows = s.data.filter((r) => r.signups > 0);
-    const kids = [tipHead('What people signed up for · since Nov 8')];
+    const rows = pick(s.data).filter((r) => r.signups > 0);
+    const kids = [tipHead('What people signed up for · ' + (window.apWords[Number(dash.params().days) || 30]))];
     if (!rows.length) kids.push(tipNone('No sign-ups yet.'));
     rows.forEach((r) => kids.push(tipRow(r.type, F.int(r.signups))));
     el.replaceChildren(...kids);
   });
 
+  dash.draw('salesince', (el) => {
+    const d = dash.data('forms_new'); const rows = d.status === 'ok' ? pick(d.data) : [];
+    const days = Number(dash.params().days) || 30;
+    const since = rows.length ? new Date(rows[0].since) : null;
+    const late = since && !isNaN(since) && (Date.now() - since.getTime()) < (days - 0.75) * 864e5;
+    const early = since && !isNaN(since) && (Date.now() - since.getTime()) > (days + 1.5) * 864e5;
+    el.hidden = !early && !late;
+    el.textContent = early ? 'Counting from ' + d3.utcFormat('%b %-d')(since) + ', the oldest saved total.' : late ? 'Counting from ' + d3.utcFormat('%b %-d, %H:%M')(since) + ' UTC.' : '';
+  });
   dash.draw('buylist', (el) => {
     const d = dash.data('purchases'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-    barList(el, d.data.map((r) => ({ label: r.product, value: r.orders })), { fmt: F.int, color: 4 });
+    barList(el, pick(d.data).map((r) => ({ label: r.product, value: r.orders })), { fmt: F.int, color: 4 });
   });
   dash.draw('websold', (el) => {
     const d = dash.data('webinars_sold'); if (d.status !== 'ok') { el.replaceChildren(); return; }
@@ -708,7 +721,7 @@
   });
   dash.draw('signlist', (el) => {
     const d = dash.data('signups'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-    barList(el, d.data.map((r) => ({ label: r.type, value: r.signups })), { fmt: F.int, color: 0 });
+    barList(el, pick(d.data).map((r) => ({ label: r.type, value: r.signups })), { fmt: F.int, color: 0 });
   });
   dash.draw('devsplit', (el) => {
     const d = dash.data('behavior'); el.replaceChildren(); if (d.status !== 'ok') return;
@@ -719,7 +732,7 @@
   });
   dash.draw('goallist', (el) => {
     const d = dash.data('by_goal'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-    barList(el, d.data.map((r) => ({ label: r.goal, value: r.submissions })), { fmt: F.int, color: 4 });
+    barList(el, pick(d.data).map((r) => ({ label: r.goal, value: r.submissions })), { fmt: F.int, color: 4 });
   });
 
   dash.draw('webrows', (el) => {
@@ -735,7 +748,7 @@
 
   dash.draw('formrows', (el) => {
     const d = dash.data('forms_new'); el.replaceChildren(); if (d.status !== 'ok') return;
-    d.data.slice().sort((a, b) => b.submissions - a.submissions).forEach((r) => {
+    pick(d.data).slice().sort((a, b) => b.submissions - a.submissions).forEach((r) => {
       const tr = document.createElement('tr');
       const a = document.createElement('td'); a.textContent = r.title;
       const b = document.createElement('td'); b.className = 'r'; b.textContent = F.int(r.submissions);
