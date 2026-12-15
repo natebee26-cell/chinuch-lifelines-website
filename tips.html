@@ -392,6 +392,18 @@
   .tip .no { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--green); font-weight: 700; }
   .tip h2 { font-size: 1.9rem; margin: 6px 0 4px; }
   .tip .len { color: var(--muted); font-size: .9rem; }
+  /* More than 3 tips: 4 in a row, smaller. 10 or more: small thumbnails, about 10 in a row (fewer on small screens). */
+  .tips:has(> .tip:nth-child(4)) { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tips:has(> .tip:nth-child(4)) .tip { border-radius: 18px; }
+  .tips:has(> .tip:nth-child(4)) .tip .meta { padding: 12px 14px 14px; }
+  .tips:has(> .tip:nth-child(4)) .tip h2 { font-size: 1.3rem; }
+  .tips:has(> .tip:nth-child(10)) { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+  .tips:has(> .tip:nth-child(10)) .tip { border-radius: 10px; }
+  .tips:has(> .tip:nth-child(10)) .tip .meta { padding: 6px 8px 8px; }
+  .tips:has(> .tip:nth-child(10)) .tip .no { font-size: .6rem; letter-spacing: .08em; }
+  .tips:has(> .tip:nth-child(10)) .tip h2 { font-size: .85rem; line-height: 1.15; }
+  .tips:has(> .tip:nth-child(10)) .tip .len { font-size: .7rem; }
+  @media (max-width: 700px) { .tips:has(> .tip:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } .tips:has(> .tip:nth-child(10)) { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <script src="assets/track.js?v=2" defer></script>
 </head>
@@ -431,10 +443,21 @@
   </div>
 </div>
 
-<!-- Tip videos are stored in assets/tips/ (MP4 + a poster picture). Add new tips at the top of the list. -->
+<!-- Tip videos are stored in assets/tips/ (MP4 + a poster picture). Tips are in order (Tip 1 first); add new tips at the end of the list. -->
 <section id="tips">
   <div class="wrap">
     <div class="tips">
+      <article class="tip">
+        <video controls playsinline preload="none" poster="assets/tips/tip01-a-little-bit-of-positive.jpg">
+          <source src="assets/tips/tip01-a-little-bit-of-positive.mp4" type="video/mp4">
+          <a href="assets/tips/tip01-a-little-bit-of-positive.mp4">Watch Tip 1: A Little Bit of Positive</a>
+        </video>
+        <div class="meta">
+          <span class="no">Tip 01</span>
+          <h2>A Little Bit of Positive</h2>
+          <span class="len">1:04</span>
+        </div>
+      </article>
       <article class="tip">
         <video controls playsinline preload="none" poster="assets/tips/tip02-positive-ideas-to-start-with.jpg">
           <source src="assets/tips/tip02-positive-ideas-to-start-with.mp4" type="video/mp4">
@@ -447,14 +470,14 @@
         </div>
       </article>
       <article class="tip">
-        <video controls playsinline preload="none" poster="assets/tips/tip01-a-little-bit-of-positive.jpg">
-          <source src="assets/tips/tip01-a-little-bit-of-positive.mp4" type="video/mp4">
-          <a href="assets/tips/tip01-a-little-bit-of-positive.mp4">Watch Tip 1: A Little Bit of Positive</a>
+        <video controls playsinline preload="none" poster="assets/tips/tip03-are-you-a-good-parent.jpg">
+          <source src="assets/tips/tip03-are-you-a-good-parent.mp4" type="video/mp4">
+          <a href="assets/tips/tip03-are-you-a-good-parent.mp4">Watch Tip 3: Are You a Good Parent?</a>
         </video>
         <div class="meta">
-          <span class="no">Tip 01</span>
-          <h2>A Little Bit of Positive</h2>
-          <span class="len">1:04</span>
+          <span class="no">Tip 03</span>
+          <h2>Are You a Good Parent?</h2>
+          <span class="len">1:05</span>
         </div>
       </article>
     </div>
