@@ -68,11 +68,16 @@ def form_ranges(forms, history, now):
         start = now - timedelta(days=days)
         older = [s for s in snaps if datetime.strptime(s['at'], ISO).replace(tzinfo=timezone.utc) <= start]
         base = older[-1] if older else (snaps[0] if snaps else {'at': now.strftime(ISO), 'counts': {}})
+        # The saved total must sit close to the start of the range (or be the very first
+        # one, Nov 8): otherwise e.g. "24 hours" would really mean "since a week ago".
+        age = (now - datetime.strptime(base['at'], ISO).replace(tzinfo=timezone.utc)).total_seconds() / 86400
+        exact = (not older) or age <= days + max(0.5, days * 0.25)
         for f in forms:
             # A form that did not exist yet at the saved run started from 0.
             before = base['counts'].get(f['id'], 0)
             out.append({'days': days, 'id': f['id'], 'title': f['title'],
-                        'submissions': max(0, f['submissions'] - before), 'since': base['at']})
+                        'submissions': max(0, f['submissions'] - before), 'since': base['at'],
+                        'exact': exact})
     return out
 
 

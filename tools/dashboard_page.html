@@ -314,7 +314,13 @@
 <script>
   const fmt = d3.format(',');
   const dur = (s) => { s = Math.round(Number(s) || 0); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
-  window.apPick = (rows) => (rows.length && rows[0].days !== undefined ? rows.filter((r) => r.days === (Number(dash.params().days) || 30)) : rows);
+  window.apPick = (rows) => {
+    if (!rows.length || rows[0].days === undefined) return rows;
+    const d = Number(dash.params().days) || 30;
+    const fr = dash.data('forms_new');
+    if (fr.status === 'ok' && fr.data.some((r) => r.days === d && r.exact === false)) return [];
+    return rows.filter((r) => r.days === d);
+  };
   window.apWords = { 1: 'last 24 hours', 7: 'last 7 days', 30: 'last 30 days', 90: 'last 90 days' };
   window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
 
@@ -359,7 +365,7 @@
     title: 'Form submissions per time range',
     description: 'For each time range: each form’s total now minus its total at the saved run closest to the start of the range (worked out twice a day from Jotform totals).',
     inputs: ['form_ranges'],
-    fn: (form_ranges) => form_ranges.map((r) => ({ days: Number(r.days), id: String(r.id), title: String(r.title), submissions: Number(r.submissions) || 0, since: String(r.since || '') })),
+    fn: (form_ranges) => form_ranges.map((r) => ({ days: Number(r.days), id: String(r.id), title: String(r.title), submissions: Number(r.submissions) || 0, since: String(r.since || ''), exact: r.exact !== false })),
   });
 
   dash.calc('visit_kpis', {
@@ -427,17 +433,16 @@
 
   dash.calc('purchases', {
     title: 'What was purchased',
-    description: 'Submissions of the paid forms (webinars, courses, programs, mentor training, consultations, donations), grouped by product.',
+    description: 'Submissions of the paid forms (webinars, courses, programs, paid membership, donations and sponsorships), grouped by product.',
     inputs: ['forms_new'],
     fn: (forms_new) => {
       const products = {
         '210402613239444': 'Webinars', '230362417357151': 'Purim & Pesach webinar series',
         '231416619584158': 'A–Z of Parenting course', '210261250258445': 'Membership (paid form)',
         '230432297151147': 'Donations', '223302609319148': 'Pico parenting workshop', '223375686576168': 'Programs',
-        '263077212878060': 'Mentor training', '263076885508065': 'Appointments (consultation)',
       };
       const s = {};
-      forms_new.forEach((f) => { const p = products[f.id] || (/donat/i.test(f.title) ? 'Donations' : null); if (p) { const k = f.days + '|' + p; s[k] = (s[k] || 0) + f.submissions; } });
+      forms_new.forEach((f) => { const p = products[f.id] || (/donat|sponsor|support our mission/i.test(f.title) ? 'Donations' : null); if (p) { const k = f.days + '|' + p; s[k] = (s[k] || 0) + f.submissions; } });
       return Object.entries(s).map(([k, orders]) => ({ days: Number(k.split('|')[0]), product: k.slice(k.indexOf('|') + 1), orders })).sort((a, b) => b.orders - a.orders);
     },
   });
@@ -451,13 +456,14 @@
 
   dash.calc('signups', {
     title: 'What people signed up for',
-    description: 'Submissions of the free forms (daily tips & email list, free webinars, Ask Rabbi Brezak, free membership sign-up), grouped by what the visitor signed up for.',
+    description: 'Submissions of the free forms (daily tips & email list, free webinars, Ask Rabbi Brezak, free membership sign-up, consultation requests, mentor training), grouped by what the visitor signed up for.',
     inputs: ['forms_new'],
     fn: (forms_new) => {
       const types = {
         '211633469291458': 'Daily parenting tips & email list', '263077390663059': 'Daily parenting tips & email list',
         '223105093965153': 'Free webinars', '220482408499362': 'Free webinars',
         '212272429144047': 'Ask Rabbi Brezak', '263077443557060': 'Free membership sign-up',
+        '263076885508065': 'Appointments (consultation)', '263077212878060': 'Mentor training',
       };
       const s = {};
       forms_new.forEach((f) => { const t = types[f.id]; if (t) { const k = f.days + '|' + t; s[k] = (s[k] || 0) + f.submissions; } });
@@ -498,7 +504,7 @@
         { kpi: 'memberships', value: n('210261250258445') + n('263077443557060') },
         { kpi: 'courses', value: n('231416619584158') + n('223375686576168') + n('223302609319148') + n('263077212878060') },
         { kpi: 'consults', value: n('263076885508065') },
-        { kpi: 'donations', value: forms_new.filter((r) => r.days === days && (r.id === '230432297151147' || /donat/i.test(r.title))).reduce((s, r) => s + r.submissions, 0) },
+        { kpi: 'donations', value: forms_new.filter((r) => r.days === days && (r.id === '230432297151147' || /donat|sponsor|support our mission/i.test(r.title))).reduce((s, r) => s + r.submissions, 0) },
       ].map((r) => ({ days, ...r }));
       });
     },
@@ -520,7 +526,7 @@
         '230432297151147': 'Donations',
       };
       const sums = {};
-      forms_new.forEach((f) => { const g = goals[f.id] || (/donat/i.test(f.title) ? 'Donations' : 'Other forms'); const k = f.days + '|' + g; sums[k] = (sums[k] || 0) + f.submissions; });
+      forms_new.forEach((f) => { const g = goals[f.id] || (/donat|sponsor|support our mission/i.test(f.title) ? 'Donations' : 'Other forms'); const k = f.days + '|' + g; sums[k] = (sums[k] || 0) + f.submissions; });
       return Object.entries(sums).map(([k, submissions]) => ({ days: Number(k.split('|')[0]), goal: k.slice(k.indexOf('|') + 1), submissions })).sort((a, b) => b.submissions - a.submissions);
     },
   });
@@ -681,8 +687,9 @@
   });
 
   dash.draw('salesince', (el) => {
-    const d = dash.data('forms_new'); const rows = d.status === 'ok' ? pick(d.data) : [];
-    const days = Number(dash.params().days) || 30;
+    const d = dash.data('forms_new'); const days = Number(dash.params().days) || 30;
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.days === days) : [];
+    if (rows.some((r) => r.exact === false)) { el.hidden = false; el.textContent = 'Not ready yet: there is no saved total from ' + (days === 1 ? '24 hours' : days + ' days') + ' ago. It fills in after the next updates (twice a day).'; return; }
     const since = rows.length ? new Date(rows[0].since) : null;
     const late = since && !isNaN(since) && (Date.now() - since.getTime()) < (days - 0.75) * 864e5;
     const early = since && !isNaN(since) && (Date.now() - since.getTime()) > (days + 1.5) * 864e5;
