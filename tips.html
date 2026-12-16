@@ -431,7 +431,8 @@
   /* Visitors: 3 videos in a row at every size, with one long "Members only" rubber stamp across them */
   .tips { container-type: inline-size; }
   .tips.visitors { --gap: 24px; position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--gap) !important; }
-  .tips.visitors::after { content: ""; position: absolute; z-index: 2; left: 50%; top: calc((100cqw - 2 * var(--gap)) * 9 / 96); width: 84cqw; aspect-ratio: 1163 / 142; transform: translate(-50%, -50%) rotate(-4deg); background: url("assets/members-only.svg?v=5") center / contain no-repeat; pointer-events: none; }
+  .tips.visitors .meta { position: relative; z-index: 3; } .tips.visitors .no { color: var(--ink); } /* titles stay readable on top of the stamp */
+  .tips.visitors::after { content: ""; position: absolute; z-index: 2; left: 50%; top: calc((100cqw - 2 * var(--gap)) * 9 / 96 + 8.5cqw); width: 84cqw; aspect-ratio: 1163 / 142; transform: translate(-50%, -50%) rotate(-4deg); background: url("assets/members-only.svg?v=5") center / contain no-repeat; pointer-events: none; }
   @media (max-width: 960px) { .tips.visitors { --gap: 14px; } .tips.visitors .tip { border-radius: 16px; } .tips.visitors .tip .meta { padding: 16px 14px; } .tips.visitors .tip h2 { font-size: 1.35rem; } }
   @media (max-width: 560px) { .tips.visitors { --gap: 8px; } .tips.visitors .tip { border-radius: 12px; } .tips.visitors .tip .meta { padding: 14px 9px 10px; } .tips.visitors .tip .no { font-size: .66rem; letter-spacing: .08em; } .tips.visitors .tip h2 { font-size: 1.05rem; line-height: 1.15; } .tips.visitors .tip .len { font-size: .78rem; } }
 </style>
