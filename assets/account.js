@@ -43,7 +43,7 @@ function show(next) {
   form.password.minLength = mode === 'join' ? 8 : 0;
   $('password-hint').hidden = mode !== 'join';
   $('row-remember').hidden = mode === 'reset';
-  box.querySelectorAll('[data-mode]').forEach((b) => { b.hidden = b.dataset.mode === mode; });
+  box.querySelectorAll('[data-mode]').forEach((b) => { b.hidden = b.dataset.mode === mode || (b.dataset.mode === 'reset' && mode === 'join'); });
   say('');
 }
 
@@ -68,7 +68,7 @@ function state(user) {
   box.hidden = !!user;
   $('member').hidden = !user;
   if (user) $('member-name').textContent = user.displayName ? 'Welcome, ' + user.displayName + '!' : 'Welcome!';
-  // Tells every page to show "Log out" instead of "Login" (assets/login.js)
+  // Tells every page to show "Sign out" instead of "Sign in" (assets/login.js)
   try {
     const short = remember === undefined ? sessionStorage.getItem('cl_member') : !remember;
     localStorage.removeItem('cl_member'); sessionStorage.removeItem('cl_member');
@@ -118,18 +118,18 @@ draw(false);
 box.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => show(b.dataset.mode); });
 addEventListener('hashchange', () => { if (/^#(login|join)$/.test(location.hash)) { show(location.hash.slice(1)); box.scrollIntoView(); } });
 form.addEventListener('submit', submit);
-const logout = async () => { await fb.signOut(auth); show('login'); say("You're logged out."); };
+const logout = async () => { await fb.signOut(auth); show('login'); say("You're signed out."); };
 document.querySelector('.login').onclick = (e) => {
   e.preventDefault();
   if (auth && auth.currentUser) return logout();
-  show('login'); box.scrollIntoView(); form.email.focus({ preventScroll: true });
+  show('join'); box.scrollIntoView();
 };
 
 try {
   const app = await import(SDK + 'firebase-app.js');
   fb = await import(SDK + 'firebase-auth.js');
   auth = fb.getAuth(app.initializeApp(CONFIG));
-  // "Log out" on the other pages comes here as tips.html#logout
+  // "Sign out" on the other pages comes here as tips.html#logout
   if (location.hash === '#logout') {
     history.replaceState(null, '', '#login');
     await auth.authStateReady();
