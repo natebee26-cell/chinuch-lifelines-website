@@ -1,0 +1,9 @@
+/* Login / Log out button, top right corner of every page */
+html { overflow-x: clip; } /* no sideways scroll when the browser always shows a scroll bar */
+.login { box-sizing: border-box; min-width: 80px; padding: 9px 10px; border-radius: 999px; background: var(--yellow); color: var(--green-deep); font-weight: 600; font-size: .92rem; text-align: center; white-space: nowrap; transition: transform .1s ease-out; }
+.login:active { transform: scale(.97); }
+@media (max-width: 430px) {
+  .nav { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .nav-right { gap: 8px; }
+  .nav .brand img { width: min(230px, calc(100vw - 180px)); }
+}

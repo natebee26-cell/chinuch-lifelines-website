@@ -66,8 +66,9 @@ function state(user) {
   box.hidden = !!user;
   $('member').hidden = !user;
   if (user) $('member-name').textContent = user.displayName ? 'Welcome, ' + user.displayName + '!' : 'Welcome!';
-  // Only tells the other pages to write "My tips" instead of "Login"
+  // Tells every page to show "Log out" instead of "Login" (assets/login.js)
   try { user ? localStorage.setItem('cl_member', '1') : localStorage.removeItem('cl_member'); } catch {}
+  showLogin();
   draw(!!user);
 }
 
@@ -106,11 +107,22 @@ draw(false);
 box.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => show(b.dataset.mode); });
 addEventListener('hashchange', () => { if (/^#(login|join)$/.test(location.hash)) { show(location.hash.slice(1)); box.scrollIntoView(); } });
 form.addEventListener('submit', submit);
-$('logout').onclick = () => fb.signOut(auth);
+const logout = async () => { await fb.signOut(auth); show('login'); say("You're logged out."); };
+document.querySelector('.login').onclick = (e) => {
+  e.preventDefault();
+  if (auth && auth.currentUser) return logout();
+  show('login'); box.scrollIntoView(); form.email.focus({ preventScroll: true });
+};
 
 try {
   const app = await import(SDK + 'firebase-app.js');
   fb = await import(SDK + 'firebase-auth.js');
   auth = fb.getAuth(app.initializeApp(CONFIG));
+  // "Log out" on the other pages comes here as tips.html#logout
+  if (location.hash === '#logout') {
+    history.replaceState(null, '', '#login');
+    await auth.authStateReady();
+    await logout();
+  }
   fb.onAuthStateChanged(auth, state);
 } catch (err) { console.warn(err); }
