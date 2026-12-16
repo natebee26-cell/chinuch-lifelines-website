@@ -3,7 +3,6 @@
 (() => {
   document.querySelectorAll('form[data-jotform]').forEach((form) => {
     const button = form.querySelector('button');
-    const label = button.textContent;
     const note = document.createElement('p');
     note.className = 'signup-note';
     note.setAttribute('role', 'status');
@@ -12,6 +11,7 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const label = button.textContent;
       const id = form.dataset.jotform;
       const email = form.email.value.trim();
       const source = form.dataset.source + (form.plan ? ': ' + form.plan.value : '');

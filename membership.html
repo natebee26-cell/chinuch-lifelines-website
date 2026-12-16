@@ -378,7 +378,13 @@
   .plans-wrap { --d: 300px; position: relative; width: 86%; margin: 84px auto 104px; perspective: 1900px; perspective-origin: 50% 12%; }
   .plans-wrap::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -112px; height: 50px; background: radial-gradient(closest-side, rgba(22,35,29,.36), transparent); filter: blur(10px); }
   .glass-box { position: relative; padding: 30px 40px 20px; transform-style: preserve-3d; transform: rotateX(-13deg); }
-  .glass-box .plans { position: relative; margin-top: 0; gap: 14px; }
+  .glass-box .plans { position: relative; margin-top: 0; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  /* Basic stands open beside the glass box */
+  .plans-row { display: grid; grid-template-columns: 1fr 2.1fr; gap: 64px; align-items: center; width: 94%; margin: 84px auto 104px; text-align: left; }
+  .plans-row .plans-wrap { width: 100%; margin: 0; }
+  .plan.open { padding: 26px 22px; border: 2px solid var(--green); box-shadow: 0 18px 34px rgba(22,35,29,.16); }
+  .plan.open .level { color: var(--green); }
+  .soon-label { position: absolute; left: 50%; top: -54px; transform: translateX(-50%); z-index: 3; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); white-space: nowrap; }
   .glass-box .plan { padding: 26px 22px; box-shadow: 0 16px 26px rgba(22,35,29,.35); }
   .pane { position: absolute; background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(214,235,226,.07) 45%, rgba(255,255,255,.16)); box-shadow: inset 0 0 0 2px rgba(150,205,182,.95), inset 0 0 0 3px rgba(255,255,255,.95), inset 0 0 22px rgba(190,228,212,.55); }
   .pane.front { inset: 0; transform: translateZ(calc(var(--d) / 2)); background: linear-gradient(112deg, transparent 0 11%, rgba(255,255,255,.5) 11% 17%, rgba(255,255,255,.12) 17% 18.5%, rgba(255,255,255,.38) 18.5% 20%, transparent 20% 66%, rgba(255,255,255,.2) 66% 73%, transparent 73%), linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.03) 30%, rgba(255,255,255,.1)); }
@@ -446,19 +452,25 @@
     .pane.front .glare { display: none; }
     .plans-shine { display: block; position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
   }
-  /* phones: the 3 plans stay side by side, as on a computer */
+  /* tablets and phones: Basic on top, the glass box with Premium and Platinum under it */
+  @media (max-width: 760px) {
+    .plans-row { grid-template-columns: 1fr; gap: 58px; width: 100%; margin: 40px auto 30px; }
+    .plan.open { width: 100%; max-width: 420px; justify-self: center; }
+    .soon-label { top: -32px; }
+  }
+  /* phones: Premium and Platinum stay side by side in the box */
   @media (max-width: 560px) {
     .glass-box { padding: 10px 8px; }
-    .glass-box .plans { gap: 5px; }
-    .glass-box .plan { padding: 12px 7px; border-radius: 14px; }
-    .plan .level { font-size: .5rem; letter-spacing: .05em; }
-    .plan h3 { font-size: 1.1rem; }
-    .plan .price { font-size: .8rem; line-height: 1.15; }
-    .plan ul { margin: 10px 0 12px; gap: 7px; }
-    .plan li, .plan li.plus { padding-left: 14px; font-size: .68rem; line-height: 1.3; }
-    .plan li::before { width: 11px; height: 11px; font-size: .45rem; }
-    .plan .pill { padding: 8px 5px; font-size: .62rem; line-height: 1.2; white-space: normal; text-align: center; }
-    .plan .more { font-size: .62rem; line-height: 1.25; text-align: center; }
+    .glass-box .plans { gap: 6px; }
+    .glass-box .plan { padding: 14px 9px; border-radius: 14px; }
+    .glass-box .plan .level { font-size: .58rem; letter-spacing: .06em; }
+    .glass-box .plan h3 { font-size: 1.3rem; }
+    .glass-box .plan .price { font-size: .92rem; line-height: 1.15; }
+    .glass-box .plan ul { margin: 10px 0 12px; gap: 7px; }
+    .glass-box .plan li, .glass-box .plan li.plus { padding-left: 16px; font-size: .74rem; line-height: 1.3; }
+    .glass-box .plan li::before { width: 12px; height: 12px; font-size: .48rem; }
+    .glass-box .plan .pill { padding: 8px 6px; font-size: .68rem; line-height: 1.2; white-space: normal; text-align: center; }
+    .glass-box .plan .more { font-size: .68rem; line-height: 1.25; text-align: center; }
   }
   @media (max-width: 560px) { .join .row { flex-direction: column; } }
 </style>
@@ -497,7 +509,7 @@
       <h1>Parenting Made Easier! <em>Membership</em></h1>
       <p>Choose the plan that fits your family, from free weekly tips to Rabbi Brezak's Inner Circle.</p>
       <ul class="highlights">
-        <li>Weekly PME live mini workshop</li>
+        <li>Weekly Parenting Made Easier live mini workshop</li>
         <li>Live coaching session with Rabbi Brezak</li>
         <li>Rabbi Brezak Inner Circle</li>
       </ul>
@@ -509,27 +521,30 @@
 <section id="plans">
   <div class="wrap center">
     <span class="tag">3 membership plans</span>
-    <h2>Coming <em>soon!</em></h2>
-    <!-- Remove the panes, flares and "inert" to take the plans out of the box once payment is connected -->
+    <h2>Basic is <em>open!</em></h2>
+    <p class="lead">Start free today. Premium and Platinum are coming soon.</p>
+    <div class="plans-row">
+    <article class="plan basic open" id="plan-basic">
+      <span class="level">Open now</span>
+      <h3>Basic</h3>
+      <span class="price">Free</span>
+      <ul><li>Parenting Made Easier, a weekly tip to your email</li><li>Access to the full tips archive</li><li>And more…</li></ul>
+      <div class="acts">
+        <a href="#join" class="pill pill-dark" data-plan="Basic">To sign up, tap here →</a>
+        <a class="more" href="mailto:admin@chinuch-lifelines.org?subject=More%20info%3A%20Basic%20membership">For more info, tap here →</a>
+      </div>
+    </article>
+    <!-- Premium and Platinum stay in the glass box until payment is connected: remove the panes, flares and "inert" to take them out -->
     <div class="plans-wrap">
+    <span class="soon-label">Coming soon</span>
     <div class="glass-box">
     <div class="pane back"></div><div class="pane floor"></div><div class="pane left"></div><div class="pane right"></div>
     <div class="plans" inert>
-      <article class="plan basic" id="plan-basic">
-        <span class="level">Free</span>
-        <h3>Basic</h3>
-        <span class="price">Free</span>
-        <ul><li>PME weekly tip to your email</li><li>Access to the full tips archive</li><li>And more…</li></ul>
-        <div class="acts">
-          <a href="#join" class="pill pill-dark" data-plan="Basic">To sign up, tap here →</a>
-          <a class="more" href="mailto:admin@chinuch-lifelines.org?subject=More%20info%3A%20Basic%20membership">For more info, tap here →</a>
-        </div>
-      </article>
       <article class="plan premium" id="plan-premium">
         <span class="level">Premium</span>
         <h3>Premium</h3>
         <span class="price">Price coming soon</span>
-        <ul><li>Weekly PME live mini workshop</li><li>Live group coaching session with Rabbi Brezak</li><li class="plus">Everything in Basic</li></ul>
+        <ul><li>Weekly Parenting Made Easier live mini workshop</li><li>Live group coaching session with Rabbi Brezak</li><li class="plus">Everything in Basic</li></ul>
         <div class="acts">
           <a href="#join" class="pill pill-cta" data-plan="Premium">To sign up, tap here →</a>
           <a class="more" href="mailto:admin@chinuch-lifelines.org?subject=More%20info%3A%20Premium%20membership">For more info, tap here →</a>
@@ -551,6 +566,7 @@
     <div class="plans-shine" aria-hidden="true"><i class="glare"></i></div>
     <div class="plans-star"><i class="flare"></i></div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -559,8 +575,8 @@
   <div class="wrap">
     <div class="join">
       <h2>Sign <em>up</em></h2>
-      <p class="lead">B"H, these programs will be launched soon!<br>Please enter your email below so we can notify you when they begin.</p>
-      <form id="join-form" data-jotform="263077443557060" data-source="Membership" data-thanks="Thank you! We'll let you know when the programs begin.">
+      <p class="lead" id="join-lead">Sign up free and get a new Parenting Made Easier tip in your email every week.</p>
+      <form id="join-form" data-jotform="263077443557060" data-source="Membership" data-thanks="Thank you! You're signed up for the free weekly tip.">
         <fieldset class="choose">
           <legend class="sr">Choose a plan</legend>
           <label><input type="radio" name="plan" value="Basic" checked><span>Basic (free)</span></label>
@@ -570,7 +586,7 @@
         <div class="row">
           <label class="sr" for="join-email">Email address</label>
           <input id="join-email" name="email" data-q="q3_email" type="email" placeholder="Your email address" required>
-          <button class="pill pill-cta">Notify me</button>
+          <button class="pill pill-cta">Sign up free</button>
         </div>
       </form>
     </div>
@@ -580,10 +596,23 @@
 <script>
   // A plan's "sign up" button picks that plan in the form below.
   const form = document.getElementById('join-form');
+  // Basic is open now; Premium and Platinum only take emails to be notified
+  const lead = document.getElementById('join-lead');
+  const words = {
+    open: ['Sign up free and get a new Parenting Made Easier tip in your email every week.', 'Sign up free', "Thank you! You're signed up for the free weekly tip."],
+    soon: ['B"H, Premium and Platinum will be launched soon! Enter your email and we\'ll let you know when they begin.', 'Notify me', "Thank you! We'll let you know when the programs begin."],
+  };
+  const show = () => {
+    const [text, button, thanks] = words[form.plan.value === 'Basic' ? 'open' : 'soon'];
+    lead.textContent = text;
+    form.querySelector('button').textContent = button;
+    form.dataset.thanks = thanks;
+  };
   const pick = (name) => {
     const r = form.querySelector(`input[value="${name}"]`);
-    if (r) r.checked = true;
+    if (r) { r.checked = true; show(); }
   };
+  form.addEventListener('change', (e) => { if (e.target.name === 'plan') show(); });
   document.querySelectorAll('[data-plan]').forEach((a) => a.addEventListener('click', () => {
     pick(a.dataset.plan);
     setTimeout(() => form.email.focus({ preventScroll: true }), 400);
@@ -591,6 +620,7 @@
   // membership.html?plan=Basic preselects a plan (used by the front page)
   const fromUrl = new URLSearchParams(location.search).get('plan');
   if (fromUrl) pick(fromUrl);
+  show(); // also covers a plan the browser kept from before a reload
 </script>
 
 <footer id="contact">
@@ -603,6 +633,6 @@
     <div class="copy">© 2026 Chinuch LifeLines. All rights reserved.</div>
   </div>
 </footer>
-<script src="assets/signup.js?v=4"></script>
+<script src="assets/signup.js?v=5"></script>
 </body>
 </html>
