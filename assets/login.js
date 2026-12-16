@@ -1,10 +1,10 @@
-// Top right button on every page: "Login", or "Log out" for someone who is logged in.
+// Top right button on every page: "Log in", or "Log out" for someone who is logged in.
 // tips.html (assets/account.js) does the real login and sets cl_member; this only shows it.
 function showLogin() {
   let member = false;
   try { member = !!(localStorage.getItem('cl_member') || sessionStorage.getItem('cl_member')); } catch {}
   const a = document.querySelector('.login');
-  a.textContent = member ? 'Log out' : 'Login';
+  a.textContent = member ? 'Log out' : 'Log in';
   a.href = member ? 'tips.html#logout' : 'tips.html#login';
 }
 showLogin();
