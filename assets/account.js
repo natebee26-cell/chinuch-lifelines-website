@@ -60,6 +60,7 @@ function draw(member) {
     video.replaceWith(b);
     tip.querySelector('.share')?.remove(); // sharing is for members
   });
+  grid.classList.toggle('visitors', !member); // shows the Members only stamp
   grid.replaceChildren(tips);
 }
 
