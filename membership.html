@@ -386,7 +386,8 @@
   .plan.open .level { color: var(--green); }
   /* "coming soon!" in the line above the plans, in the heading style */
   .soon-words { font-family: "Instrument Serif", serif; font-size: 1.7em; line-height: 1; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
-  .soon-words em { color: var(--green); }
+  .soon-words em, .soon-label em { color: var(--green); }
+  .soon-label { display: none; }
   .glass-box .plan { padding: 26px 22px; box-shadow: 0 16px 26px rgba(22,35,29,.35); }
   .pane { position: absolute; background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(214,235,226,.07) 45%, rgba(255,255,255,.16)); box-shadow: inset 0 0 0 2px rgba(150,205,182,.95), inset 0 0 0 3px rgba(255,255,255,.95), inset 0 0 22px rgba(190,228,212,.55); }
   .pane.front { inset: 0; transform: translateZ(calc(var(--d) / 2)); background: linear-gradient(112deg, transparent 0 11%, rgba(255,255,255,.5) 11% 17%, rgba(255,255,255,.12) 17% 18.5%, rgba(255,255,255,.38) 18.5% 20%, transparent 20% 66%, rgba(255,255,255,.2) 66% 73%, transparent 73%), linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.03) 30%, rgba(255,255,255,.1)); }
@@ -456,7 +457,9 @@
   }
   /* tablets and phones: Basic on top, the glass box with Premium and Platinum under it */
   @media (max-width: 760px) {
-    .plans-row { grid-template-columns: 1fr; gap: 40px; width: 100%; margin: 40px auto 30px; }
+    .plans-row { grid-template-columns: 1fr; gap: 40px; width: 100%; margin: 40px auto 84px; }
+    /* phones only: "Coming soon!" under the glass box, centered between Premium and Platinum */
+    .soon-label { display: block; position: absolute; left: 50%; bottom: -50px; transform: translateX(-50%); font-size: 1.7rem; line-height: 1; white-space: nowrap; }
     .plan.open { width: 100%; max-width: 420px; justify-self: center; }
   }
   /* phones: Premium and Platinum stay side by side in the box */
@@ -565,6 +568,7 @@
     </div>
     <div class="plans-shine" aria-hidden="true"><i class="glare"></i></div>
     <div class="plans-star"><i class="flare"></i></div>
+    <h3 class="soon-label">Coming <em>soon!</em></h3>
     </div>
     </div>
   </div>
