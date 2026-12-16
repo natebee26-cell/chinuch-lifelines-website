@@ -1,8 +1,13 @@
 // Tips login: accounts (name, email, password) are kept in Firebase, only for signing in.
 // The tips themselves stay on this site, in assets/tips/. These values are public by design.
-const CONFIG = { apiKey: '', authDomain: '', projectId: '', appId: '' };
+const CONFIG = {
+  apiKey: 'AIzaSyAJbTu8y500GjsH7c27hPDLAEOwVv6HNFg',
+  authDomain: 'membership-login-for-website.firebaseapp.com',
+  projectId: 'membership-login-for-website',
+  appId: '1:174275655274:web:3e89f915eaa026b5b7fc13',
+};
 const SDK = 'https://www.gstatic.com/firebasejs/12.9.0/';
-const LIST = '263077443557060'; // the Membership email list (gets the daily tip)
+const LIST = '263077390663059'; // the free email list in Jotform (the daily tip people)
 
 const $ = (id) => document.getElementById(id);
 const box = $('account'), form = $('account-form'), note = $('account-note');
@@ -78,8 +83,8 @@ async function submit(e) {
       const { user } = await fb.createUserWithEmailAndPassword(auth, email, password);
       await fb.updateProfile(user, { displayName: form.fullname.value.trim() }).catch(() => {});
       joining = false;
-      // Same list as the old Basic sign-up. The account works even if this fails.
-      fetch('https://submit.jotform.com/submit/' + LIST + '/', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formID: LIST, q3_email: email, q5_plan: 'Basic' }) }).catch(() => {});
+      // Adds them to the daily tip list. The account works even if this fails.
+      fetch('https://submit.jotform.com/submit/' + LIST + '/', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formID: LIST, q3_email: email }) }).catch(() => {});
       state(user);
     } else if (mode === 'login') {
       await fb.signInWithEmailAndPassword(auth, email, password);
@@ -104,7 +109,6 @@ form.addEventListener('submit', submit);
 $('logout').onclick = () => fb.signOut(auth);
 
 try {
-  if (!CONFIG.apiKey) throw new Error('Firebase is not connected yet');
   const app = await import(SDK + 'firebase-app.js');
   fb = await import(SDK + 'firebase-auth.js');
   auth = fb.getAuth(app.initializeApp(CONFIG));
