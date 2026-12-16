@@ -12,7 +12,7 @@ const LIST = '263077390663059'; // the free email list in Jotform (the daily tip
 const $ = (id) => document.getElementById(id);
 const box = $('account'), form = $('account-form'), note = $('account-note');
 const grid = $('tips-grid'), list = $('tips-list');
-let mode = 'join', auth, fb, joining = false;
+let mode = 'join', auth, fb, joining = false, remember;
 
 const WORDS = {
   join: ['Join <em>free</em> to watch', "Make a free account to watch all the tips. You'll also get the daily tip by email.", 'Create my free account'],
@@ -42,6 +42,7 @@ function show(next) {
   form.password.autocomplete = mode === 'join' ? 'new-password' : 'current-password';
   form.password.minLength = mode === 'join' ? 8 : 0;
   $('password-hint').hidden = mode !== 'join';
+  $('row-remember').hidden = mode === 'reset';
   box.querySelectorAll('[data-mode]').forEach((b) => { b.hidden = b.dataset.mode === mode; });
   say('');
 }
@@ -57,6 +58,7 @@ function draw(member) {
     b.append(img);
     b.onclick = () => { box.scrollIntoView(); form.elements[mode === 'join' ? 'fullname' : 'email'].focus({ preventScroll: true }); };
     video.replaceWith(b);
+    tip.querySelector('.share')?.remove(); // sharing is for members
   });
   grid.replaceChildren(tips);
 }
@@ -67,7 +69,11 @@ function state(user) {
   $('member').hidden = !user;
   if (user) $('member-name').textContent = user.displayName ? 'Welcome, ' + user.displayName + '!' : 'Welcome!';
   // Tells every page to show "Log out" instead of "Login" (assets/login.js)
-  try { user ? localStorage.setItem('cl_member', '1') : localStorage.removeItem('cl_member'); } catch {}
+  try {
+    const short = remember === undefined ? sessionStorage.getItem('cl_member') : !remember;
+    localStorage.removeItem('cl_member'); sessionStorage.removeItem('cl_member');
+    if (user) (short ? sessionStorage : localStorage).setItem('cl_member', '1');
+  } catch {}
   showLogin();
   draw(!!user);
 }
@@ -79,6 +85,11 @@ async function submit(e) {
   if (!auth) return say("The login isn't available right now. Please try again soon.", true);
   say(''); button.disabled = true; button.textContent = 'One moment…';
   try {
+    if (mode !== 'reset') {
+      // Without "Remember me" the login ends when the browser tab is closed.
+      remember = form.remember.checked;
+      await fb.setPersistence(auth, remember ? fb.browserLocalPersistence : fb.browserSessionPersistence);
+    }
     if (mode === 'join') {
       joining = true;
       const { user } = await fb.createUserWithEmailAndPassword(auth, email, password);

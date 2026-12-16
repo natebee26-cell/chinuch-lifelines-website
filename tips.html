@@ -393,6 +393,8 @@
   .account label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
   .account [hidden], .member[hidden], .account[hidden] { display: none; }
   .account input { width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line); font: inherit; font-weight: 400; font-size: 16px; background: #fff; color: var(--ink); }
+  .account .remember:not([hidden]) { display: flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 500; cursor: pointer; }
+  .account .remember input { flex: none; width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--green); cursor: pointer; }
   .account input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
   .account small { font-weight: 400; color: var(--muted); }
   .account-note { margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--mint); font-size: .95rem; }
@@ -426,6 +428,7 @@
 </style>
 <script src="assets/track.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/login.css?v=1">
+<link rel="stylesheet" href="assets/share.css?v=1">
 </head>
 <body>
 
@@ -446,7 +449,7 @@
         <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
       </div>
     </nav>
-    <script src="assets/login.js?v=1"></script>
+    <script src="assets/login.js?v=2"></script>
     <div class="mobile-menu" onclick="this.classList.remove('open')">
       <a href="index.html#webinars">Webinars</a>
       <a href="tips.html">Tips</a>
@@ -475,6 +478,7 @@
         <label id="row-name">Full name<input name="fullname" type="text" autocomplete="name" maxlength="80" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
         <label id="row-password">Password<input name="password" type="password" autocomplete="new-password" minlength="8" required><small id="password-hint">At least 8 characters</small></label>
+        <label class="remember" id="row-remember"><input name="remember" type="checkbox" checked>Remember me on this device</label>
         <p class="account-note" id="account-note" role="status" hidden></p>
         <button class="pill pill-cta pill-lg">Create my free account</button>
       </form>
@@ -498,6 +502,7 @@
           <span class="no">Tip 01</span>
           <h2>A Little Bit of Positive</h2>
           <span class="len">1:04</span>
+          <div class="share" data-tip="01" data-title="A Little Bit of Positive"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -509,6 +514,7 @@
           <span class="no">Tip 02</span>
           <h2>Positive Ideas to Start With</h2>
           <span class="len">1:02</span>
+          <div class="share" data-tip="02" data-title="Positive Ideas to Start With"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -520,6 +526,7 @@
           <span class="no">Tip 03</span>
           <h2>Are You a Good Parent?</h2>
           <span class="len">1:05</span>
+          <div class="share" data-tip="03" data-title="Are You a Good Parent?"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
     </template>
@@ -537,6 +544,7 @@
   </div>
 </footer>
 <script src="assets/signup.js?v=5"></script>
-<script type="module" src="assets/account.js?v=3"></script>
+<script src="assets/share.js?v=1"></script>
+<script type="module" src="assets/account.js?v=4"></script>
 </body>
 </html>
