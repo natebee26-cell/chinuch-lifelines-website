@@ -76,10 +76,13 @@
   .nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; list-style: none; margin: 0 0 0 auto; padding: 8px 0 0; font-size: .95rem; font-weight: 500; white-space: nowrap; }
   .nav .pill { white-space: nowrap; }
   .nav ul a:hover { opacity: .75; }
-  @media (max-width: 1320px) { .nav ul { gap: 8px 14px; font-size: .88rem; } } /* 7 tabs stay on one line next to the big logo */
-  @media (max-width: 1160px) { .nav ul { gap: 8px 10px; font-size: .82rem; } }
-  @media (min-width: 961px) and (max-width: 1064px) { .brand img { width: 240px; } }
+  @media (max-width: 1400px) { .nav { gap: 18px; } .nav ul { gap: 8px 14px; font-size: .88rem; } } /* 7 tabs stay on one line next to the big logo */
+  @media (max-width: 1260px) { .nav { gap: 14px; } .nav ul { gap: 8px 10px; font-size: .82rem; } }
+  @media (min-width: 961px) and (max-width: 1150px) { .brand img { width: 240px; } }
+  @media (min-width: 961px) and (max-width: 1030px) { .brand img { width: 220px; } .nav ul { gap: 8px; font-size: .78rem; } }
   .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .login { padding: 9px 18px; border-radius: 999px; background: var(--yellow); color: var(--green-deep); font-weight: 600; font-size: .92rem; white-space: nowrap; transition: transform .1s ease-out; }
+  .login:active { transform: scale(.97); }
   .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
   .mobile-menu { display: none; position: absolute; z-index: 4; top: 96px; left: 16px; right: 16px; background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.4); }
   .mobile-menu.open { display: block; }
@@ -361,6 +364,8 @@
     .nav .pill-cta { display: none; }
     .brand { top: 8px; left: 10px; }
     .brand img { width: 230px; }
+    /* narrow phones: logo, Login and the menu button fit in one row */
+    @media (max-width: 430px) { .nav { padding-left: 14px; padding-right: 14px; gap: 8px; } .nav-right { gap: 8px; } .login { padding: 9px 14px; font-size: .88rem; } .brand img { width: min(230px, calc(100vw - 180px)); } }
     .hero-content { grid-template-columns: 1fr; padding: 6px 20px 28px; gap: 18px; text-align: center; }
     .hero-content p { margin-left: auto; margin-right: auto; }
     .hero-ctas, .proof { justify-content: center; }
@@ -417,9 +422,11 @@
         <li><a href="https://torahanytime.com/speakers/889" target="_blank" rel="noopener">TorahAnytime</a></li>
       </ul>
       <div class="nav-right">
+        <a class="login" href="tips.html#login">Login</a>
         <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
       </div>
     </nav>
+    <script>try { if (localStorage.getItem('cl_member')) { const a = document.querySelector('.login'); a.textContent = 'My tips'; a.href = 'tips.html'; } } catch (e) {}</script>
     <div class="mobile-menu" onclick="this.classList.remove('open')">
       <a href="#webinars">Webinars</a>
       <a href="tips.html">Tips</a>
