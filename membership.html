@@ -76,8 +76,9 @@
   .nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; list-style: none; margin: 0 0 0 auto; padding: 8px 0 0; font-size: .95rem; font-weight: 500; white-space: nowrap; }
   .nav .pill { white-space: nowrap; }
   .nav ul a:hover { opacity: .75; }
-  @media (max-width: 1200px) { .nav ul { gap: 8px 14px; font-size: .88rem; } } /* 7 tabs stay on one line */
-  @media (max-width: 1100px) { .nav ul { gap: 8px 10px; font-size: .82rem; } }
+  @media (max-width: 1340px) { .nav { gap: 18px; } .nav ul { gap: 8px 14px; font-size: .88rem; } } /* 7 tabs stay on one line */
+  @media (max-width: 1180px) { .nav { gap: 14px; } .nav ul { gap: 8px 10px; font-size: .82rem; } }
+  @media (min-width: 961px) and (max-width: 1030px) { .nav ul { gap: 8px; font-size: .78rem; } }
   .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
   .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
   .mobile-menu { display: none; position: absolute; z-index: 4; top: 96px; left: 16px; right: 16px; background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.4); }
@@ -480,6 +481,7 @@
   @media (max-width: 560px) { .join .row { flex-direction: column; } }
 </style>
 <script src="assets/track.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/login.css?v=1">
 </head>
 <body>
 
@@ -496,9 +498,11 @@
         <li><a href="https://torahanytime.com/speakers/889" target="_blank" rel="noopener">TorahAnytime</a></li>
       </ul>
       <div class="nav-right">
+        <a class="login" href="tips.html#login">Login</a>
         <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
       </div>
     </nav>
+    <script src="assets/login.js?v=1"></script>
     <div class="mobile-menu" onclick="this.classList.remove('open')">
       <a href="index.html#webinars">Webinars</a>
       <a href="tips.html">Tips</a>
@@ -535,7 +539,7 @@
       <span class="price">Free</span>
       <ul><li>Parenting Made Easier, a daily tip to your email</li><li>Access to the full tips archive</li><li>And more…</li></ul>
       <div class="acts">
-        <a href="#join" class="pill pill-dark" data-plan="Basic">To sign up, tap here →</a>
+        <a href="tips.html#join" class="pill pill-dark">To sign up, tap here →</a>
         <a class="more" href="mailto:admin@chinuch-lifelines.org?subject=More%20info%3A%20Basic%20membership">For more info, tap here →</a>
       </div>
     </article>
@@ -579,19 +583,18 @@
 <section id="join" style="padding-top:0">
   <div class="wrap">
     <div class="join">
-      <h2>Sign <em>up</em></h2>
-      <p class="lead" id="join-lead">Sign up free and get a new Parenting Made Easier tip in your email every day.</p>
-      <form id="join-form" data-jotform="263077443557060" data-source="Membership" data-thanks="Thank you! You're signed up for the free daily tip.">
+      <h2>Be the first to <em>know</em></h2>
+      <p class="lead">B"H, Premium and Platinum will be launched soon! Enter your email and we'll let you know when they begin.</p>
+      <form id="join-form" data-jotform="263077443557060" data-source="Membership" data-thanks="Thank you! We'll let you know when the programs begin.">
         <fieldset class="choose">
           <legend class="sr">Choose a plan</legend>
-          <label><input type="radio" name="plan" value="Basic" checked><span>Basic (free)</span></label>
-          <label><input type="radio" name="plan" value="Premium"><span>Premium</span></label>
+          <label><input type="radio" name="plan" value="Premium" checked><span>Premium</span></label>
           <label><input type="radio" name="plan" value="Platinum"><span>Platinum</span></label>
         </fieldset>
         <div class="row">
           <label class="sr" for="join-email">Email address</label>
           <input id="join-email" name="email" data-q="q3_email" type="email" placeholder="Your email address" required>
-          <button class="pill pill-cta">Sign up free</button>
+          <button class="pill pill-cta">Notify me</button>
         </div>
       </form>
     </div>
@@ -601,31 +604,17 @@
 <script>
   // A plan's "sign up" button picks that plan in the form below.
   const form = document.getElementById('join-form');
-  // Basic is open now; Premium and Platinum only take emails to be notified
-  const lead = document.getElementById('join-lead');
-  const words = {
-    open: ['Sign up free and get a new Parenting Made Easier tip in your email every day.', 'Sign up free', "Thank you! You're signed up for the free daily tip."],
-    soon: ['B"H, Premium and Platinum will be launched soon! Enter your email and we\'ll let you know when they begin.', 'Notify me', "Thank you! We'll let you know when the programs begin."],
-  };
-  const show = () => {
-    const [text, button, thanks] = words[form.plan.value === 'Basic' ? 'open' : 'soon'];
-    lead.textContent = text;
-    form.querySelector('button').textContent = button;
-    form.dataset.thanks = thanks;
-  };
   const pick = (name) => {
     const r = form.querySelector(`input[value="${name}"]`);
-    if (r) { r.checked = true; show(); }
+    if (r) r.checked = true;
   };
-  form.addEventListener('change', (e) => { if (e.target.name === 'plan') show(); });
   document.querySelectorAll('[data-plan]').forEach((a) => a.addEventListener('click', () => {
     pick(a.dataset.plan);
     setTimeout(() => form.email.focus({ preventScroll: true }), 400);
   }));
-  // membership.html?plan=Basic preselects a plan (used by the front page)
+  // membership.html?plan=Platinum preselects a plan
   const fromUrl = new URLSearchParams(location.search).get('plan');
   if (fromUrl) pick(fromUrl);
-  show(); // also covers a plan the browser kept from before a reload
 </script>
 
 <footer id="contact">
