@@ -53,7 +53,7 @@ function draw(member) {
   if (!member) tips.querySelectorAll('.tip').forEach((tip) => {
     const video = tip.querySelector('video'), b = document.createElement('button');
     b.type = 'button'; b.className = 'locked';
-    b.setAttribute('aria-label', 'Join free to watch: ' + tip.querySelector('h2').textContent);
+    b.setAttribute('aria-label', 'Members only. Join free to watch: ' + tip.querySelector('h2').textContent);
     const img = new Image(); img.src = video.getAttribute('poster'); img.alt = '';
     b.append(img);
     b.onclick = () => { box.scrollIntoView(); form.elements[mode === 'join' ? 'fullname' : 'email'].focus({ preventScroll: true }); };

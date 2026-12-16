@@ -408,7 +408,9 @@
   .member { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -30px 0 22px; font-size: 1.05rem; font-weight: 600; }
   .locked { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--green-deep); }
   .locked img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .6; }
-  .locked::after { content: ""; position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310241b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V7.5a4 4 0 0 1 8 0V11'/%3E%3C/svg%3E") center / 26px no-repeat; transition: transform .15s ease; }
+  .locked::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310241b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V7.5a4 4 0 0 1 8 0V11'/%3E%3C/svg%3E") center / 22px no-repeat; transition: transform .15s ease; }
+  /* Rubber stamp on the locked videos */
+  .locked::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 47%; width: 74%; aspect-ratio: 1105 / 164; transform: translate(-50%, -50%) rotate(-9deg); background: url("assets/members-only.svg?v=1") center / contain no-repeat; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
   .locked:active::after { transform: scale(.94); }
   .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
   .tip { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -551,6 +553,6 @@
 </footer>
 <script src="assets/signup.js?v=5"></script>
 <script src="assets/share.js?v=1"></script>
-<script type="module" src="assets/account.js?v=6"></script>
+<script type="module" src="assets/account.js?v=7"></script>
 </body>
 </html>
