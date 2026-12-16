@@ -1,9 +1,14 @@
-/* Login / Log out button, top right corner of every page */
+/* Sign up / Log in (or Sign out) button, top right corner of every page */
 html { overflow-x: clip; } /* no sideways scroll when the browser always shows a scroll bar */
-.login { box-sizing: border-box; min-width: 80px; padding: 9px 10px; border-radius: 999px; background: var(--yellow); color: var(--green-deep); font-weight: 600; font-size: .92rem; text-align: center; white-space: nowrap; transition: transform .1s ease-out; }
+.login { box-sizing: border-box; min-width: 80px; padding: 9px 12px; border-radius: 999px; background: var(--yellow); color: var(--green-deep); font-weight: 600; font-size: .92rem; text-align: center; white-space: nowrap; transition: transform .1s ease-out; }
 .login:active { transform: scale(.97); }
+/* Logo, menu and button stay on one line at every width */
+@media (min-width: 1341px) and (max-width: 1560px) { .nav { gap: 18px; } .nav ul { gap: 8px 14px; font-size: .88rem; } .nav .brand img { max-width: calc(100vw - 917px); } }
+@media (min-width: 1101px) and (max-width: 1340px) { .nav { gap: 14px; } .nav ul { gap: 8px 10px; font-size: .82rem; } .nav .brand img { max-width: calc(100vw - 849px); } }
+@media (min-width: 961px) and (max-width: 1100px) { .nav { gap: 14px; } .nav ul { gap: 8px; font-size: .78rem; } .nav .brand img { max-width: calc(100vw - 800px); } .login { padding: 9px 10px; font-size: .82rem; } }
 @media (max-width: 430px) {
   .nav { padding-left: 14px; padding-right: 14px; gap: 8px; }
   .nav-right { gap: 8px; }
-  .nav .brand img { width: min(230px, calc(100vw - 180px)); }
+  .nav .brand img { width: min(230px, calc(100vw - 226px)); }
+  .login { padding: 10px; font-size: .82rem; }
 }

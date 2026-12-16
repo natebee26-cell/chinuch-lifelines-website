@@ -68,7 +68,7 @@ function state(user) {
   box.hidden = !!user;
   $('member').hidden = !user;
   if (user) $('member-name').textContent = user.displayName ? 'Welcome, ' + user.displayName + '!' : 'Welcome!';
-  // Tells every page to show "Sign out" instead of "Sign in" (assets/login.js)
+  // Tells every page to show "Sign out" instead of "Sign up / Log in" (assets/login.js)
   try {
     const short = remember === undefined ? sessionStorage.getItem('cl_member') : !remember;
     localStorage.removeItem('cl_member'); sessionStorage.removeItem('cl_member');
