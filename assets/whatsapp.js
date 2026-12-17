@@ -4,6 +4,7 @@
 // Use: window.whatsAppPop()
 (() => {
   const GROUP = 'https://chat.whatsapp.com/HStVmq0aOeCJZrthQWiVLO';
+  const QR = new URL('whatsapp-group-qr.svg', document.currentScript.src).href; // same link as GROUP
 
   const css = `
   .wa-pop { border: 0; padding: 0; background: transparent; width: min(520px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); }
@@ -20,6 +21,19 @@
   .wa-pop p { color: rgba(255,255,255,.85); margin: 10px auto 0; max-width: 26em; }
   .wa-pop .join { margin-top: 22px; width: 100%; background: #25d366; color: #fff; box-shadow: 0 10px 24px -10px rgba(37,211,102,.9); }
   .wa-pop .join:hover { background: #2ee073; }
+  /* Computers: a QR code to scan with the phone, so they stay on the website */
+  .wa-pop .scan { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+    .wa-pop .scan { display: flex; align-items: center; gap: 18px; margin: 22px auto 0; padding: 14px; max-width: 380px; background: rgba(255,255,255,.08); border-radius: 18px; text-align: left; }
+    .wa-pop .scan img { width: 132px; height: 132px; border-radius: 10px; background: #fff; flex: none; }
+    .wa-pop .scan b { display: block; font-size: 1.05rem; }
+    .wa-pop .scan span { color: rgba(255,255,255,.8); font-size: .92rem; }
+    .wa-pop .join { width: auto; margin-top: 16px; padding: 10px 20px; font-size: .9rem; background: transparent; border: 1.5px solid rgba(255,255,255,.6); box-shadow: none; }
+    .wa-pop .join:hover { background: rgba(255,255,255,.1); }
+    .wa-pop .join .on-phone { display: none; }
+  }
+  .wa-pop .join .on-computer { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 700px) { .wa-pop .join .on-computer { display: inline; } }
   .wa-pop .later { margin-top: 14px; background: none; border: 0; color: rgba(255,255,255,.7); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
   @media (max-width: 480px) { .wa-pop .box { padding: 44px 18px 24px; } .wa-pop .phone-art { width: 54px; height: 54px; padding: 11px; margin-top: 16px; } .wa-pop h3 { margin-top: 12px; } }
   `;
@@ -42,7 +56,11 @@
         <span class="phone-art">${icon}</span>
         <h3>Get the daily tip on <em>WhatsApp</em></h3>
         <p>Every day, a short tip from Rabbi Brezak comes straight to your phone. One minute to listen, ready whenever you are, and your whole day of parenting feels easier.</p>
-        <a class="pill pill-lg join" href="${GROUP}" target="_blank" rel="noopener">${icon.replace('<svg', '<svg width="22" height="22"')} Join the WhatsApp group</a>
+        <div class="scan">
+          <img src="${QR}" alt="QR code to join the WhatsApp tips group" width="132" height="132">
+          <div><b>Scan with your phone</b><span>Open your phone's camera and point it at the code to join the WhatsApp tips group.</span></div>
+        </div>
+        <a class="pill pill-lg join" href="${GROUP}" target="_blank" rel="noopener">${icon.replace('<svg', '<svg width="22" height="22"')} <span class="on-phone">Join the WhatsApp group</span><span class="on-computer">Or open WhatsApp on this computer</span></a>
         <button class="later" type="button">No thanks, email is enough</button>
       </div>`;
     document.body.append(pop);
@@ -56,6 +74,6 @@
     if (!pop) build();
     document.querySelectorAll('dialog[open]').forEach((d) => { if (d !== pop) d.close(); });
     pop.showModal();
-    pop.querySelector('.join').focus();
+    pop.querySelector('.x').focus();
   };
 })();
