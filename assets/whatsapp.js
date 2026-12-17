@@ -28,8 +28,9 @@
     .wa-pop .scan img { width: 132px; height: 132px; border-radius: 10px; background: #fff; flex: none; }
     .wa-pop .scan b { display: block; font-size: 1.05rem; }
     .wa-pop .scan span { color: rgba(255,255,255,.8); font-size: .92rem; }
-    .wa-pop .join { width: auto; margin-top: 16px; padding: 10px 20px; font-size: .9rem; background: transparent; border: 1.5px solid rgba(255,255,255,.6); box-shadow: none; }
-    .wa-pop .join:hover { background: rgba(255,255,255,.1); }
+    .wa-pop .join { width: auto; margin-top: 16px; padding: 12px 22px; font-size: .95rem; background: var(--yellow); color: var(--green-deep); box-shadow: 0 10px 24px -10px rgba(242,193,78,.8); }
+    .wa-pop .join:hover { background: #f5cb66; }
+    .wa-pop .join svg path { fill: var(--green-deep); }
     .wa-pop .join .on-phone { display: none; }
   }
   .wa-pop .join .on-computer { display: none; }
@@ -60,7 +61,7 @@
           <img src="${QR}" alt="QR code to join the WhatsApp tips group" width="132" height="132">
           <div><b>Scan with your phone</b><span>Open your phone's camera and point it at the code to join the WhatsApp tips group.</span></div>
         </div>
-        <a class="pill pill-lg join" href="${GROUP}" target="_blank" rel="noopener">${icon.replace('<svg', '<svg width="22" height="22"')} <span class="on-phone">Join the WhatsApp group</span><span class="on-computer">Or open WhatsApp on this computer</span></a>
+        <a class="pill pill-lg join" href="${GROUP}" target="_blank" rel="noopener">${icon.replace('<svg', '<svg width="22" height="22"')} <span class="on-phone">Join the WhatsApp group</span><span class="on-computer">Or sign up on this computer</span></a>
         <button class="later" type="button">No thanks, email is enough</button>
       </div>`;
     document.body.append(pop);
