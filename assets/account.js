@@ -99,6 +99,8 @@ async function submit(e) {
       // Adds them to the daily tip list. The account works even if this fails.
       fetch('https://submit.jotform.com/submit/' + LIST + '/', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formID: LIST, q3_email: email }) }).catch(() => {});
       state(user);
+      // "You're signed up!" + WhatsApp daily tips pop-up (assets/whatsapp.js)
+      window.whatsAppPop?.(email, 'Free membership');
     } else if (mode === 'login') {
       await fb.signInWithEmailAndPassword(auth, email, password);
     } else {
