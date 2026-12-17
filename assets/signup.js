@@ -30,6 +30,8 @@
         if (!res.ok || !/thank/i.test(await res.text())) throw new Error('not saved');
         note.textContent = form.dataset.thanks;
         form.querySelectorAll('[data-q]').forEach((field) => { field.value = ''; });
+        // Free tips sign-ups go on to the WhatsApp pop-up (assets/whatsapp.js)
+        if (form.hasAttribute("data-whatsapp") && window.whatsAppPop) window.whatsAppPop();
       } catch {
         const link = document.createElement('a');
         link.href = mail;
