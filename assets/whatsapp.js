@@ -53,7 +53,7 @@
       <div class="box">
         <button class="x" type="button" aria-label="Close">×</button>
         <span class="done">🎉 Congratulations!</span>
-        <h2 id="wa-title">You're signed up for the <em>free tips!</em></h2>
+        <h2 id="wa-title"></h2>
         <span class="phone-art">${icon}</span>
         <h3>Get the daily tip on <em>WhatsApp</em></h3>
         <p>Every day, a short tip from Rabbi Brezak comes straight to your phone. One minute to listen, ready whenever you are, and your whole day of parenting feels easier.</p>
@@ -75,7 +75,7 @@
     if (!pop) build();
     pop.querySelector('#wa-title').innerHTML = kind === 'membership'
       ? "You're signed up for your free <em>membership!</em>"
-      : "You're signed up for the <em>free tips!</em>";
+      : "You're signed up for the free <em>email list!</em>";
     document.querySelectorAll('dialog[open]').forEach((d) => { if (d !== pop) d.close(); });
     pop.showModal();
     pop.querySelector('.x').focus();
