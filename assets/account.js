@@ -100,7 +100,7 @@ async function submit(e) {
       fetch('https://submit.jotform.com/submit/' + LIST + '/', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formID: LIST, q3_email: email }) }).catch(() => {});
       state(user);
       // "Congratulations" + join the WhatsApp tips group pop-up (assets/whatsapp.js)
-      window.whatsAppPop?.();
+      window.whatsAppPop?.('membership');
     } else if (mode === 'login') {
       await fb.signInWithEmailAndPassword(auth, email, password);
     } else {

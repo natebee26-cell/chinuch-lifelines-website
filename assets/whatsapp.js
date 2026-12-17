@@ -1,7 +1,7 @@
 // "Congratulations, you're signed up!" pop-up: shown right after someone joins the
 // free email list or makes a free account. It invites them to the WhatsApp tips group
 // so they also get the daily tip on their phone.
-// Use: window.whatsAppPop()
+// Use: window.whatsAppPop() after the free email list, window.whatsAppPop('membership') after a new account
 (() => {
   const GROUP = 'https://chat.whatsapp.com/HStVmq0aOeCJZrthQWiVLO';
   const QR = new URL('whatsapp-group-qr.svg', document.currentScript.src).href; // same link as GROUP
@@ -71,8 +71,11 @@
     pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
   }
 
-  window.whatsAppPop = () => {
+  window.whatsAppPop = (kind) => {
     if (!pop) build();
+    pop.querySelector('#wa-title').innerHTML = kind === 'membership'
+      ? "You're signed up for your free <em>membership!</em>"
+      : "You're signed up for the <em>free tips!</em>";
     document.querySelectorAll('dialog[open]').forEach((d) => { if (d !== pop) d.close(); });
     pop.showModal();
     pop.querySelector('.x').focus();
