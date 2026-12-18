@@ -15,7 +15,7 @@ const grid = $('tips-grid'), list = $('tips-list');
 let mode = 'join', auth, fb, joining = false, remember;
 
 const WORDS = {
-  join: ['Join <em>free</em> to watch', "Make a free account to watch all the tips. You'll also get the daily tip by email.", 'Create my free account'],
+  join: ['Become a free <em>member</em>', "Free membership: watch all the video tips, and get Rabbi Brezak's daily tip by email.", 'Create my free membership'],
   login: ['Welcome <em>back</em>', 'Log in to watch all the tips.', 'Log in'],
   reset: ['Forgot your <em>password?</em>', "Enter your email and we'll send you a link to choose a new one.", 'Send me the link'],
 };
