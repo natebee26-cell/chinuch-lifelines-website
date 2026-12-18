@@ -7,7 +7,7 @@ const CONFIG = {
   appId: '1:174275655274:web:3e89f915eaa026b5b7fc13',
 };
 const SDK = 'https://www.gstatic.com/firebasejs/12.9.0/';
-const LIST = '263077390663059'; // the free email list in Jotform (the daily tip people)
+const LIST = '263077390663059'; // the free members list in Jotform (Basic members = the daily tip people)
 
 const $ = (id) => document.getElementById(id);
 const box = $('account'), form = $('account-form'), note = $('account-note');
