@@ -446,8 +446,8 @@
   .tips-glass .pane.top, .tips-glass .pane.floor { left: 0; right: 0; height: var(--d); transform-origin: top; transform: translateZ(calc(var(--d) / 2)) rotateX(-90deg); }
   .tips-glass .pane.top { top: 0; background: linear-gradient(100deg, rgba(255,255,255,.5), rgba(255,255,255,.16) 30%, rgba(255,255,255,.42) 31%, rgba(255,255,255,.12) 42%, rgba(255,255,255,.34)) !important; }
   .tips-glass .pane.floor { top: 100%; background: linear-gradient(0deg, #b9c7bf, #dfe6e0) !important; box-shadow: inset 0 0 0 3px rgba(150,205,182,.95), inset 0 0 50px rgba(22,35,29,.3) !important; }
-  /* the stamp sits on the front glass, across the first row of pictures */
-  .tips-glass .stamp { position: absolute; left: 50%; top: calc(var(--pt) + (100cqw - 2 * var(--px) - 2 * var(--gap, 24px)) * 9 / 96 + 3cqw); width: 82cqw; aspect-ratio: 1163 / 142; transform: translate(-50%, -50%) rotate(-4deg); background: url("assets/members-only.svg?v=5") center / contain no-repeat; }
+  /* the stamp sits in the middle of the front glass */
+  .tips-glass .stamp { position: absolute; left: 50%; top: 50%; width: 82cqw; aspect-ratio: 1163 / 142; transform: translate(-50%, -50%) rotate(-8deg); background: url("assets/members-only.svg?v=5") center / contain no-repeat; }
   /* a wave of light crosses the glass, then a small star flare (same timing as the membership page) */
   .tips-glass .glare { position: absolute; left: -30%; top: -20%; width: 22%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28) 30%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.28) 70%, transparent); animation: glass-glare 2.9s ease-in-out infinite; }
   @keyframes glass-glare { 0% { transform: translateX(0) skewX(-22deg); } 55%, 100% { transform: translateX(680%) skewX(-22deg); } }
@@ -455,8 +455,9 @@
   .tips-glass .flare::before { content: ""; position: absolute; inset: 0; background: #fff8df; clip-path: polygon(50% 0, 53% 47%, 100% 50%, 53% 53%, 50% 100%, 47% 53%, 0 50%, 47% 47%); }
   @keyframes glass-flare { 0%, 38% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(35deg); } 66%, 100% { opacity: 0; transform: scale(.3) rotate(70deg); } }
   @media (prefers-reduced-motion: reduce) { .tips-glass .glare, .tips-glass:has(.tips.visitors) .flare { animation: none; display: none; } }
-  @media (max-width: 960px) { .tips-glass:has(.tips.visitors) { --d: 70px; --px: 14px; --pt: 16px; width: 100%; margin: 44px auto 56px; perspective: 1000px; } .tips-glass:has(.tips.visitors)::after { display: none; } .tips-glass:has(.tips.visitors) .flare, .tips-glass .glare { display: none; } .tips-glass .stamp { top: calc(var(--pt) + (100cqw - 2 * var(--px) - 2 * 14px) * 9 / 96 + 3cqw); } }
-  @media (max-width: 560px) { .tips-glass:has(.tips.visitors) { --px: 8px; --pt: 10px; } .tips-glass .stamp { top: calc(var(--pt) + (100cqw - 2 * var(--px) - 2 * 8px) * 9 / 96 + 3cqw); } }
+  @media (max-width: 960px) { .tips-glass:has(.tips.visitors) { --d: 70px; --px: 14px; --pt: 16px; width: 100%; margin: 44px auto 56px; perspective: 1000px; } .tips-glass:has(.tips.visitors)::after { display: none; } .tips-glass:has(.tips.visitors) .flare, .tips-glass .glare { display: none; } }
+  /* phones: the stamp is two lines, MEMBERS over ONLY, tilted a little more */
+  @media (max-width: 560px) { .tips-glass:has(.tips.visitors) { --px: 8px; --pt: 10px; } .tips-glass .stamp { width: 66cqw; aspect-ratio: 760 / 242; transform: translate(-50%, -50%) rotate(-8deg); background-image: url("assets/members-only-2.svg?v=1"); } }
   @media (max-width: 960px) { .tips.visitors { --gap: 14px; } .tips.visitors .tip { border-radius: 16px; } .tips.visitors .tip .meta { padding: 16px 14px; } .tips.visitors .tip h2 { font-size: 1.35rem; } }
   @media (max-width: 560px) { .tips.visitors { --gap: 8px; } .tips.visitors .tip { border-radius: 12px; } .tips.visitors .tip .meta { padding: 14px 9px 10px; } .tips.visitors .tip .no { font-size: .66rem; letter-spacing: .08em; } .tips.visitors .tip h2 { font-size: 1.05rem; line-height: 1.15; } .tips.visitors .tip .len { font-size: .78rem; } }
 </style>
