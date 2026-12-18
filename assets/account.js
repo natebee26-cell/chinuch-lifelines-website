@@ -7,7 +7,7 @@ const CONFIG = {
   appId: '1:174275655274:web:3e89f915eaa026b5b7fc13',
 };
 const SDK = 'https://www.gstatic.com/firebasejs/12.9.0/';
-const LIST = '263077390663059'; // the free email list in Jotform (the daily tip people)
+const LIST = '263077390663059'; // the free members list in Jotform (Basic members = the daily tip people)
 
 const $ = (id) => document.getElementById(id);
 const box = $('account'), form = $('account-form'), note = $('account-note');
@@ -15,7 +15,7 @@ const grid = $('tips-grid'), list = $('tips-list');
 let mode = 'join', auth, fb, joining = false, remember;
 
 const WORDS = {
-  join: ['Join <em>free</em> to watch', "Make a free account to watch all the tips. You'll also get the daily tip by email.", 'Create my free account'],
+  join: ['Become a free <em>member</em>', "Free membership: watch all the video tips, and get Rabbi Brezak's daily tip by email.", 'Create my free membership'],
   login: ['Welcome <em>back</em>', 'Log in to watch all the tips.', 'Log in'],
   reset: ['Forgot your <em>password?</em>', "Enter your email and we'll send you a link to choose a new one.", 'Send me the link'],
 };

@@ -477,13 +477,13 @@
 
   dash.calc('signups', {
     title: 'What people signed up for',
-    description: 'Submissions of the free forms (daily tips & email list, free webinars, Ask Rabbi Brezak, free membership sign-up, consultation requests, mentor training), grouped by what the visitor signed up for.',
+    description: 'Submissions of the free forms (free members & daily tips, free webinars, Ask Rabbi Brezak, membership plans form, consultation requests, mentor training), grouped by what the visitor signed up for.',
     inputs: ['forms_new'],
     fn: (forms_new) => {
       const types = {
-        '211633469291458': 'Daily parenting tips & email list', '263077390663059': 'Daily parenting tips & email list',
+        '211633469291458': 'Free members (Basic) & daily tips', '263077390663059': 'Free members (Basic) & daily tips',
         '223105093965153': 'Free webinars', '220482408499362': 'Free webinars',
-        '212272429144047': 'Ask Rabbi Brezak', '263077443557060': 'Free membership sign-up',
+        '212272429144047': 'Ask Rabbi Brezak', '263077443557060': 'Membership plans form',
         '263076885508065': 'Appointments (consultation)', '263077212878060': 'Mentor training',
       };
       const s = {};
@@ -539,7 +539,7 @@
       const goals = {
         '210402613239444': 'Paid webinars', '230362417357151': 'Paid webinars',
         '223105093965153': 'Free webinars', '220482408499362': 'Free webinars',
-        '211633469291458': 'Daily tips & email list', '263077390663059': 'Daily tips & email list',
+        '211633469291458': 'Free members (Basic) & daily tips', '263077390663059': 'Free members (Basic) & daily tips',
         '212272429144047': 'Ask Rabbi Brezak',
         '210261250258445': 'Membership', '263077443557060': 'Membership',
         '231416619584158': 'Courses & programs', '223375686576168': 'Courses & programs', '223302609319148': 'Courses & programs', '263077212878060': 'Courses & programs',
