@@ -933,10 +933,10 @@
 // Free tip: the silent cars clip and the poster take turns while on screen; a tap swaps in the real video
 (() => {
   const a = document.getElementById('tip-loop'), v = a.querySelector('video');
-  // cars clip, slowed (about 5.5 s) -> 1 s fade -> poster for about 3 s -> cars again, for as long as it is on screen
+  // cars clip, slowed (about 4 s, then a 1 s fade over its end) -> poster for about 3 s -> cars again, for as long as it is on screen
   let on = false, poster = false, t;
   const cars = () => { poster = false; a.classList.remove('done'); v.currentTime = 0; if (on) v.play().catch(() => {}); };
-  v.defaultPlaybackRate = v.playbackRate = .8; // slowed a little: the 4.4 s clip runs about 5.5 s
+  v.defaultPlaybackRate = v.playbackRate = .9; // slowed a little: the 4.4 s clip runs just under 5 s
   const show = () => { if (poster) return; poster = true; a.classList.add('done'); t = setTimeout(cars, 4000); };
   v.addEventListener('ended', show);
   v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime >= v.duration - .8) show(); }); // the fade starts while the cars still move
