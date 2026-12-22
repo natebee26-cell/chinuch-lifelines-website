@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parenting Made Easier – Tip 2 | Chinuch LifeLines</title>
+<style>
+  :root { --green-deep:#16231d; --yellow:#f2c14e; --cream:#fbf8f1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--green-deep); color:var(--cream); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px 40px; }
+  header { text-align:center; margin-bottom:20px; }
+  .brand { color:var(--yellow); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(1.3rem,4vw,2rem); margin:8px 0 0; font-weight:600; }
+  .stage { position:relative; width:100%; max-width:960px; aspect-ratio:16/9; background:#000; border-radius:18px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .end { position:absolute; inset:0; background:rgba(22,35,29,.96); display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px; text-align:center; }
+  .end.show { display:flex; }
+  .end h2 { margin:0 0 6px; color:var(--yellow); font-size:clamp(1.3rem,4vw,2rem); }
+  .end p { margin:0 0 8px; color:var(--cream); opacity:.85; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:999px; font-weight:600; font-size:.95rem; text-decoration:none; border:2px solid var(--yellow); color:var(--cream); background:transparent; cursor:pointer; font-family:inherit; }
+  .btn.primary { background:var(--yellow); color:var(--green-deep); }
+  .btn:hover { filter:brightness(1.1); }
+  .fallback { margin-top:16px; font-size:.9rem; opacity:.8; }
+  .fallback a { color:var(--yellow); }
+  @media (max-width:560px){ .end { gap:8px; padding:12px; } .btn { padding:9px 14px; font-size:.85rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Parenting Made Easier</div>
+  <h1>Tip 2</h1>
+</header>
+
+<div class="stage">
+  <iframe id="player" src="https://player.vimeo.com/video/1257336973?title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Parenting Made Easier – Tip 2"></iframe>
+  <div class="end" id="end" role="dialog" aria-label="Thank you for watching">
+    <h2>Thank you for watching</h2>
+    <p>Want a new parenting tip in your pocket every week?</p>
+    <div class="btns">
+      <a class="btn primary" href="https://chat.whatsapp.com/HStVmq0aOeCJZrthQWiVLO" target="_blank" rel="noopener">Join our WhatsApp</a>
+      <a class="btn" href="https://chinuch-lifelines.org/tips.html">See all the tips</a>
+      <a class="btn" id="share" href="#" target="_blank" rel="noopener">Share this tip</a>
+      <button class="btn" id="again" type="button">Watch again</button>
+    </div>
+  </div>
+</div>
+
+<p class="fallback">Video not playing? <a href="https://vimeo.com/1257336973" target="_blank" rel="noopener">Watch it on Vimeo</a></p>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+  var end = document.getElementById('end');
+  var player = new Vimeo.Player(document.getElementById('player'));
+  var shareText = 'Parenting Made Easier – a short parenting tip worth watching: ' + location.href.split('#')[0];
+  document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+  player.on('ended', function () { end.classList.add('show'); });
+  player.on('play', function () { end.classList.remove('show'); });
+  document.getElementById('again').addEventListener('click', function () {
+    end.classList.remove('show');
+    player.setCurrentTime(0).then(function () { return player.play(); }).catch(function () {});
+  });
+</script>
+</body>
+</html>
