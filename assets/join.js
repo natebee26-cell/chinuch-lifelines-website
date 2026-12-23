@@ -34,7 +34,7 @@ const load = () => ready ||= (async () => {
 // Members don't need "Unlock": their buttons take them straight to the tips.
 function buttons() {
   if (!isMember()) return;
-  document.querySelectorAll('a[href="#join"]').forEach((a) => { a.href = 'tips.html'; a.textContent = 'Watch all the tips'; });
+  document.querySelectorAll('a[href="#join"]').forEach((a) => { a.href = 'tips.html'; (a.querySelector('.label') || a).textContent = 'Watch all the tips'; }); // the tip card keeps its picture
 }
 
 function open() {

@@ -81,6 +81,7 @@
   @media (min-width: 961px) and (max-width: 1180px) { .brand img { width: 240px; } }
   @media (min-width: 961px) and (max-width: 1030px) { .brand img { width: 220px; } .nav ul { gap: 8px; font-size: .78rem; } }
   .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  @media (min-width: 961px) { .nav-right { margin-left: 0; } } /* tabs sit next to the sign in button */
   .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
   .mobile-menu { display: none; position: absolute; z-index: 4; top: 96px; left: 16px; right: 16px; background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.4); }
   .mobile-menu.open { display: block; }
@@ -447,6 +448,58 @@
     .soon-sub { align-self: center; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* Free daily tip card next to the book */
+  .duo .buy { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--green-deep); font-weight: 700; font-size: .9rem; letter-spacing: 0; padding: 10px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 12px 24px -10px rgba(0,0,0,.5); transition: transform .15s ease; }
+  .duo .buy svg { display: block; flex-shrink: 0; }
+  .duo a:active .buy { transform: scale(.97); }
+  .tip-card { position: relative; display: flex; flex-direction: column; align-items: center; color: #fff; text-align: center; }
+  .tip-card img { width: 100%; height: auto; display: block; border-radius: 14px; transform: rotate(-3deg); box-shadow: 0 0 0 1px rgba(242,193,78,.55), 0 26px 40px -14px rgba(0,0,0,.65); transition: transform .3s ease; }
+  .tip-card:hover img { transform: none; }
+  .tip-card .sticker { position: absolute; top: -28px; left: -16px; z-index: 2; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; font-weight: 800; text-transform: uppercase; transform: rotate(-10deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
+  .tip-card .get { font-size: .86rem; font-weight: 500; line-height: 1.35; text-wrap: balance; margin: 22px 0 12px; }
+  @media (min-width: 961px) {
+    .hero-content { grid-template-columns: minmax(0, 1fr) auto; column-gap: 30px; padding-top: 24px; padding-right: 40px; }
+    .duo { display: flex; align-items: flex-end; gap: 22px; margin-top: -38px; }
+    .duo .hero-cover { width: auto; margin: 0; }
+    .duo .hero-cover > img { width: clamp(128px, 11.8vw, 185px); }
+    .duo .hero-cover .sticker { width: 66px; height: 66px; font-size: .62rem; left: -6px; top: -18px; }
+    .duo .hero-cover .sticker b { font-size: .98rem; }
+    .tip-card { width: clamp(215px, 20vw, 310px); }
+  }
+  @media (min-width: 961px) and (max-width: 1200px) { .duo { gap: 12px; } .duo .buy { font-size: .78rem; padding: 9px 12px; gap: 6px; } .duo .buy svg { width: 14px; } }
+  @media (max-width: 960px) {
+    .duo { grid-row: 1; display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin: 36px 0 12px; }
+    .duo .hero-cover { width: auto; margin: 0; flex-shrink: 0; gap: 12px; }
+    .duo .hero-cover > img { width: 86px; }
+    .duo .hero-cover .sticker { left: -8px; top: -12px; width: 44px; height: 44px; font-size: .38rem; }
+    .duo .hero-cover .sticker b { font-size: .7rem; }
+    .duo .buy { font-size: .76rem; padding: 8px 13px; gap: 5px; }
+    .duo .buy svg { width: 13px; height: 13px; }
+    .tip-card { width: min(154px, 42vw); }
+    .tip-card img { border-radius: 10px; transform: rotate(-2deg); }
+    .tip-card .sticker { width: 40px; height: 40px; font-size: .62rem; top: -20px; left: -8px; }
+    .tip-card .get { font-size: .72rem; margin: 12px 0 8px; }
+  }
+
+  /* Free daily tip strip, in the green band under the tip */
+  .tip-strip { position: relative; display: flex; align-items: center; gap: 22px; max-width: 1120px; margin: 0 auto; padding: 12px 18px 12px 12px; border-radius: 22px; background: var(--cream, #fbf8f1); color: var(--ink); box-shadow: 0 18px 34px -18px rgba(0,0,0,.6); transition: transform .15s ease; }
+  .tip-strip:active { transform: scale(.985); }
+  .tip-strip img { width: 170px; height: auto; border-radius: 12px; display: block; }
+  .tip-strip .t { flex: 1; }
+  .tip-strip b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; }
+  .tip-strip em { color: var(--green); }
+  .tip-strip small { display: block; margin-top: 4px; font-size: .92rem; line-height: 1.35; color: #55615a; }
+  .tip-strip .tag-new { position: absolute; top: -12px; left: 18px; background: var(--yellow); color: var(--green-deep); font-weight: 800; font-size: .76rem; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; }
+  .tip-strip .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--yellow); color: var(--green-deep); font-weight: 700; font-size: .92rem; padding: 12px 20px; border-radius: 999px; white-space: nowrap; }
+  @media (max-width: 960px) {
+    .tip-strip { flex-wrap: wrap; gap: 12px 14px; padding: 16px 14px 14px; }
+    .tip-strip img { width: 104px; }
+    .tip-strip .t { flex: 1 1 0; min-width: 0; }
+    .tip-strip b { font-size: 1.2rem; }
+    .tip-strip small { font-size: .78rem; }
+    .tip-strip .go { width: 100%; }
+  }
 </style>
 <script src="assets/track.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/share.css?v=1">
@@ -490,14 +543,16 @@
         <h1>Every parent deserves <em>success.</em></h1>
         <p>Practical, Torah-based guidance for the real challenges of raising children today: Workshops, Webinars, Personal consultations &amp; more.</p>
         <div class="hero-ctas">
-          <a href="#join" class="pill pill-cta pill-lg">Unlock all the tips, free</a>
           <div class="proof">
             <div class="avatars" aria-hidden="true"><span style="background:#f2c14e">NS</span><span style="background:#e3eee6">DG</span><span style="background:#f6e4dc">RJ</span><span style="background:#e7e8f3">HR</span></div>
             <div><span class="stars" aria-label="5 stars">★★★★★</span> Trusted by thousands of families worldwide.</div>
           </div>
         </div>
       </div>
-      <a class="hero-cover" href="https://www.artscroll.com/Books/9781422649268.html" target="_blank" rel="noopener"><span class="sticker" aria-hidden="true"><span><b>New</b>Release!</span></span><img src="assets/book-cover.webp?v=2" alt="Parenting in Turbulent Times by Rabbi Dov Brezak, book cover"><span class="buy"><span class="buy-long">New book out now - Order!</span><span class="buy-short"><span aria-hidden="true">↑ </span>Tap to order</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <div class="duo">
+        <a class="tip-card" href="#join"><span class="sticker" aria-hidden="true"><b>New!</b></span><img src="assets/daily-tip-card.jpg" width="800" height="480" alt="Parenting Made Easier: a free daily tip from Rabbi Dov Brezak"><span class="get">All the tips, daily updates and our WhatsApp group</span><span class="buy"><span class="label">Sign up free</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="hero-cover" href="https://www.artscroll.com/Books/9781422649268.html" target="_blank" rel="noopener"><span class="sticker" aria-hidden="true"><span><b>New</b>Release!</span></span><img src="assets/book-cover.webp?v=2" alt="Parenting in Turbulent Times by Rabbi Dov Brezak, book cover"><span class="buy"><span class="buy-long">New book out now - Order!</span><span class="buy-short">Tap to order</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -795,10 +850,12 @@
 <!-- Free membership sign-up: full-width green band under the free tip -->
 <div class="member-band">
   <div class="wrap">
-    <div class="member-row">
-      <span class="member-text">Want a new tip every day? <em>Sign up for our free membership!</em></span>
-      <a href="#join" class="pill pill-cta pill-lg blink">Unlock all the tips</a>
-    </div>
+    <a class="tip-strip" href="#join">
+      <span class="tag-new">New</span>
+      <img src="assets/daily-tip-card.jpg" width="800" height="480" alt="" loading="lazy">
+      <span class="t"><b>A free tip from Rabbi Brezak, <em>every day</em></b><small>All the tips, daily updates and our WhatsApp group.</small></span>
+      <span class="go"><span class="label">Sign up free</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </div>
 </div>
 
@@ -966,7 +1023,7 @@
 </script>
 <script src="assets/whatsapp.js?v=1"></script>
 <script src="assets/share.js?v=1"></script>
-<script type="module" src="assets/join.js?v=1"></script>
+<script type="module" src="assets/join.js?v=2"></script>
 <script>
 // Free tip: the silent cars clip and the poster take turns while on screen; a tap swaps in the real video
 (() => {
