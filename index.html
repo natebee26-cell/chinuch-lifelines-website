@@ -458,30 +458,30 @@
   .tip-card:hover img { transform: none; }
   .tip-card .sticker { position: absolute; top: -28px; left: -16px; z-index: 2; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; font-weight: 800; text-transform: uppercase; transform: rotate(-10deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
   @media (min-width: 961px) {
-    .hero-content { grid-template-columns: minmax(0, 1fr) auto; column-gap: 30px; padding-top: 24px; padding-right: clamp(40px, calc(48vw - 556px), 136px); }
-    .duo { display: flex; align-items: flex-end; gap: clamp(24px, 3.4vw, 56px); margin-top: -38px; }
+    .hero-content { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding-top: 24px; padding-right: clamp(40px, calc(30vw - 252px), 250px); padding-bottom: 34px; } /* about 1 inch above the book and 1 inch below it */
+    .duo { display: flex; align-items: flex-end; --book: clamp(128px, 15.6vw, 275px); gap: clamp(28px, calc(8.3vw - 20px), 170px); margin-top: -60px; }
+    .duo .buy { min-width: 252px; justify-content: center; } /* both buttons the same width */
     .duo .hero-cover { width: auto; margin: 0; }
-    .duo .hero-cover > img { width: clamp(128px, 13vw, 204px); }
+    .duo .hero-cover > img { width: var(--book); }
     .duo .hero-cover .sticker { width: 66px; height: 66px; font-size: .62rem; left: -6px; top: -18px; }
     .duo .hero-cover .sticker b { font-size: .98rem; }
-    .tip-card { width: clamp(215px, 22vw, 341px); }
-    .tip-card img { margin-bottom: 21px; animation: book-sway 4s ease-in-out infinite; transform-origin: 50% 90%; } /* moves together with the book */
+    .tip-card { width: calc(var(--book) * 1.63); } /* card is 2/3 of the book's height */
+    .tip-card img { margin-bottom: 20px; animation: book-sway 4s ease-in-out infinite; transform-origin: 50% 90%; } /* moves together with the book */
     .tip-card:hover img { animation-play-state: paused; }
   }
-  @media (min-width: 961px) and (max-width: 1200px) { .duo { gap: 16px; } .duo .buy { font-size: .78rem; padding: 9px 12px; gap: 6px; } .duo .buy svg { width: 14px; } }
+  @media (min-width: 961px) and (max-width: 1200px) { .duo { margin-top: -30px; } .duo .buy { min-width: 207px; font-size: .78rem; padding: 9px 12px; gap: 6px; } .duo .buy svg { width: 14px; } }
   @media (max-width: 960px) {
     .duo { grid-row: 1; display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin: 36px 0 12px; }
     .duo .hero-cover { width: auto; margin: 0; flex-shrink: 0; gap: 12px; }
-    .duo .hero-cover > img { width: 86px; }
+    .duo .hero-cover > img { width: 106px; }
     .duo .hero-cover .sticker { left: -8px; top: -12px; width: 44px; height: 44px; font-size: .38rem; }
     .duo .hero-cover .sticker b { font-size: .7rem; }
     .duo .buy { font-size: .76rem; padding: 8px 13px; gap: 5px; }
     .duo .buy svg { width: 13px; height: 13px; }
     .tip-card { width: min(154px, 42vw); }
-    .tip-card img { border-radius: 10px; transform: rotate(-2deg); margin-bottom: 20px; animation: card-shake 4s ease-in-out 1.5s infinite; } /* bottom level with the book */
+    .tip-card img { border-radius: 10px; transform: rotate(-2deg); margin-bottom: 12px; animation: book-sway 4s ease-in-out infinite; transform-origin: 50% 90%; } /* bottom level with the book, moves with it */
     .tip-card .sticker { width: 40px; height: 40px; font-size: .62rem; top: -20px; left: -8px; }
   }
-  @keyframes card-shake { 0%, 70%, 100% { transform: rotate(-2deg); } 74%, 82%, 90% { transform: translateX(-4px) rotate(-3.5deg); } 78%, 86%, 94% { transform: translateX(4px) rotate(-.5deg); } }
   @media (prefers-reduced-motion: reduce) { .tip-card img { animation: none; } }
 
   /* Free daily tip strip, in the green band under the tip */
