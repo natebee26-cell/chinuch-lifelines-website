@@ -456,7 +456,10 @@
   .tip-card { position: relative; display: flex; flex-direction: column; align-items: center; color: #fff; text-align: center; }
   .tip-card img { width: 100%; height: auto; display: block; border-radius: 14px; transform: rotate(-3deg); box-shadow: 0 0 0 1px rgba(242,193,78,.55), 0 26px 40px -14px rgba(0,0,0,.65); transition: transform .3s ease; }
   .tip-card:hover img { transform: none; }
-  .tip-card .sticker { position: absolute; top: -28px; left: -16px; z-index: 2; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; font-weight: 800; text-transform: uppercase; transform: rotate(-10deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
+  .tip-card .sticker { position: absolute; top: -28px; left: -16px; z-index: 2; width: 66px; height: 66px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: .58rem; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; transform: rotate(-12deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); animation: sticker-wiggle 2.4s ease-in-out -1.2s infinite; }
+  .tip-card .sticker b { display: block; font-size: .98rem; letter-spacing: 0; }
+  /* same buzz as "New Release!", half a turn apart (-1.2s of 2.4s) so they never buzz together */
+  .tip-card .sticker::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--yellow); animation: sticker-ripple 2.4s ease-out -1.2s infinite; pointer-events: none; }
   @media (min-width: 961px) {
     .hero-content { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding-top: 24px; padding-right: clamp(40px, calc(30vw - 252px), 250px); padding-bottom: 34px; } /* about 1 inch above the book and 1 inch below it */
     .duo { display: flex; align-items: flex-end; --book: clamp(128px, 15.6vw, 275px); gap: clamp(28px, calc(8.3vw - 20px), 170px); margin-top: -60px; }
@@ -480,9 +483,10 @@
     .duo .buy svg { width: 13px; height: 13px; }
     .tip-card { width: min(154px, 42vw); }
     .tip-card img { border-radius: 10px; transform: rotate(-2deg); margin-bottom: 12px; animation: book-sway 4s ease-in-out infinite; transform-origin: 50% 90%; } /* bottom level with the book, moves with it */
-    .tip-card .sticker { width: 40px; height: 40px; font-size: .62rem; top: -20px; left: -8px; }
+    .tip-card .sticker { width: 44px; height: 44px; font-size: .36rem; top: -22px; left: -10px; }
+    .tip-card .sticker b { font-size: .7rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .tip-card img { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tip-card img, .duo .sticker { animation: none; } .duo .sticker::after { display: none; } }
 
   /* Free daily tip strip, in the green band under the tip */
   .tip-strip { position: relative; display: flex; align-items: center; gap: 22px; max-width: 1120px; margin: 0 auto; padding: 12px 18px 12px 12px; border-radius: 22px; background: var(--cream, #fbf8f1); color: var(--ink); box-shadow: 0 18px 34px -18px rgba(0,0,0,.6); transition: transform .15s ease; }
@@ -552,7 +556,7 @@
         </div>
       </div>
       <div class="duo">
-        <a class="tip-card" href="#join"><span class="sticker" aria-hidden="true"><b>New!</b></span><img src="assets/daily-tip-card.jpg" width="800" height="480" alt="Parenting Made Easier: a free daily tip from Rabbi Dov Brezak"><span class="buy"><span class="label">Free daily tips</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="tip-card" href="#join"><span class="sticker" aria-hidden="true"><span><b>New</b>Program!</span></span><img src="assets/daily-tip-card.jpg" width="800" height="480" alt="Parenting Made Easier: a free daily tip from Rabbi Dov Brezak"><span class="buy"><span class="label">Free daily tips</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="hero-cover" href="https://www.artscroll.com/Books/9781422649268.html" target="_blank" rel="noopener"><span class="sticker" aria-hidden="true"><span><b>New</b>Release!</span></span><img src="assets/book-cover.webp?v=2" alt="Parenting in Turbulent Times by Rabbi Dov Brezak, book cover"><span class="buy"><span class="buy-long">New book out now - Order!</span><span class="buy-short">Tap to order</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
     </div>
