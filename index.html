@@ -486,7 +486,7 @@
     .tip-card .sticker { width: 44px; height: 44px; font-size: .36rem; top: -22px; left: -10px; }
     .tip-card .sticker b { font-size: .7rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .tip-card img, .duo .sticker { animation: none; } .duo .sticker::after { display: none; } }
+  /* no reduced-motion rule here on purpose: the card and its circle move whenever the book does */
 
   /* Free daily tip strip, in the green band under the tip */
   .tip-strip { position: relative; display: flex; align-items: center; gap: 22px; max-width: 1120px; margin: 0 auto; padding: 12px 18px 12px 12px; border-radius: 22px; background: var(--cream, #fbf8f1); color: var(--ink); box-shadow: 0 18px 34px -18px rgba(0,0,0,.6); transition: transform .15s ease; }
