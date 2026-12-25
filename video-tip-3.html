@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Video Tip #3 – Repetition, Repetition, Repetition | Parenting Made Easier</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf8f1;color:#1f2a24;font-family:Arial,Helvetica,sans-serif}
+header{background:#16231d;text-align:center;padding:22px 16px;border-bottom:1px solid #f2c14e}
+header .p{font-size:12px;letter-spacing:3px;color:#8fd3cb}
+header .t{font-family:Georgia,serif;font-size:34px;color:#8fd3cb;margin-top:6px}
+header .t b{color:#f2c14e;font-weight:normal}
+header .r{font-size:12px;letter-spacing:4px;color:#fff;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px;text-align:center}
+.pill{display:inline-block;background:#f2c14e;color:#16231d;font-size:12px;font-weight:bold;letter-spacing:1px;padding:5px 12px;border-radius:999px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:30px;line-height:36px;margin:12px 0 22px}
+.frame{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.frame iframe,.end{position:absolute;inset:0;width:100%;height:100%;border:0}
+.end{display:none;background:#16231d;color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px}
+.end.show{display:flex}
+.end h2{font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:0;color:#f2c14e}
+.end p{margin:0;font-size:15px}
+.btn{display:inline-block;background:#f2c14e;color:#16231d;font-weight:bold;text-decoration:none;border-radius:999px;padding:11px 24px;font-size:15px;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:1px solid #f2c14e}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+footer{background:#16231d;color:#c9d3ce;text-align:center;font-size:13px;padding:18px}
+footer a{color:#f2c14e;font-weight:bold;text-decoration:none}
+@media(max-width:560px){.end h2{font-size:20px}.end p{font-size:13px}h1{font-size:24px;line-height:30px}}
+</style>
+</head>
+<body>
+<header><div class="p">CHINUCH LIFELINES PRESENTS</div><div class="t">Parenting Made <b>Easier</b></div><div class="r">RABBI DOV BREZAK</div></header>
+<main>
+<div style="font-size:13px;color:#6b756f;margin-bottom:10px">Be’ezras Hashem</div>
+<span class="pill">VIDEO TIP #3</span>
+<h1>“Repetition, Repetition, Repetition”</h1>
+<div class="frame">
+<iframe id="v" src="https://player.vimeo.com/video/1257938019?title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video Tip #3"></iframe>
+<div class="end" id="end">
+<h2>Thank you for watching!</h2>
+<p>Get a parenting tip every day, straight to your phone.</p>
+<div class="row">
+<a class="btn" href="https://chat.whatsapp.com/HStVmq0aOeCJZrthQWiVLO" target="_blank" rel="noopener">Join our WhatsApp</a>
+<a class="btn alt" href="https://chinuch-lifelines.org/tips.html" target="_blank" rel="noopener">See all the tips</a>
+</div>
+<div class="row">
+<a class="btn alt" id="share" href="https://wa.me/?text=Video%20Tip%20%233%20-%20Repetition%2C%20Repetition%2C%20Repetition%3A%20https%3A%2F%2Fchinuch-lifelines.org%2Fvideo-tip-3.html" target="_blank" rel="noopener">Share this tip</a>
+<button class="btn alt" id="replay" type="button">Watch again</button>
+</div>
+</div>
+</div>
+<p style="margin-top:18px;font-size:14px;color:#6b756f">Video not playing? <a href="https://vimeo.com/1257938019" target="_blank" rel="noopener" style="color:#1e5a43;font-weight:bold">Watch it on Vimeo</a></p>
+<p style="margin-top:14px;font-size:15px;line-height:22px">💬 <a href="https://wa.me/17327324547" style="color:#1e5a43;font-weight:bold">Send us your feedback</a> &nbsp;·&nbsp; 🤝🏻 <a href="https://chinuch-lifelines.org/donate" style="color:#1e5a43;font-weight:bold">Sponsor a tip</a></p>
+</main>
+<footer><a href="https://chinuch-lifelines.org">www.chinuch-lifelines.org</a></footer>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+(function(){
+var end=document.getElementById('end');
+document.getElementById('replay').onclick=function(){
+  end.classList.remove('show');
+  var f=document.getElementById('v');
+  if(window.Vimeo){try{var pl=new Vimeo.Player(f);pl.setCurrentTime(0).then(function(){pl.play()});return}catch(e){}}
+  f.src=f.src.split('&autoplay')[0]+'&autoplay=1';
+};
+if(window.Vimeo){try{
+  var p=new Vimeo.Player(document.getElementById('v'));
+  p.on('ended',function(){end.classList.add('show')});
+  p.on('play',function(){end.classList.remove('show')});
+}catch(e){}}
+})();
+</script>
+</body>
+</html>
