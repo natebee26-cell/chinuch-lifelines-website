@@ -51,7 +51,9 @@ function show(next) {
 // Visitors see each tip's picture and title with a lock; members get the real players.
 function lock(tips) {
   tips.querySelectorAll('.tip').forEach((tip) => {
-    const media = tip.querySelector('video, .vplay'), b = document.createElement('button');
+    const media = tip.querySelector('video, .vplay');
+    if (!media) return; // the next video tip is locked for everyone until its day
+    const b = document.createElement('button');
     b.type = 'button'; b.className = 'locked';
     b.setAttribute('aria-label', 'Members only. Join free to watch: ' + tip.querySelector('h2').textContent);
     const img = new Image(); img.src = media.getAttribute('poster') || media.querySelector('img').getAttribute('src'); img.alt = '';

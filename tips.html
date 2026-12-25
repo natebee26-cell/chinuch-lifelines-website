@@ -413,8 +413,11 @@
   .tips-head.video-head { margin-top: 64px; }
   .vplay { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--green-deep); }
   .vplay img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .vplay .go { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .vplay .go { position: absolute; left: 14px; bottom: 14px; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
   .vplay:hover .go { transform: scale(1.06); }
+  .soon-media { position: relative; background: var(--green-deep); }
+  .soon-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .soon-media .go { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--green-deep); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
   .vframe { position: relative; aspect-ratio: 16 / 9; background: #000; }
   .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .locked { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--green-deep); }
@@ -678,6 +681,15 @@
           <span class="no">Video Tip 2</span>
           <h2>Reality Test</h2>
           <span class="len">2:03</span>
+        </div>
+      </article>
+      <!-- Next video tip: locked for everyone until its day (no title or link here on purpose) -->
+      <article class="tip soon">
+        <div class="soon-media"><img src="assets/tips/video-tip-coming-soon.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v2.6H5.6A1.6 1.6 0 0 0 4 11.2v9.4a1.6 1.6 0 0 0 1.6 1.6h12.8a1.6 1.6 0 0 0 1.6-1.6v-9.4a1.6 1.6 0 0 0-1.6-1.6h-1.2V7A5.2 5.2 0 0 0 12 1.8zm-3 7.8V7a3 3 0 1 1 6 0v2.6H9z"/></svg></span></div>
+        <div class="meta">
+          <span class="no">Video Tip 3</span>
+          <h2>Coming Tuesday</h2>
+          <span class="len">🔒 Locked until Tuesday</span>
         </div>
       </article>
     </template>
