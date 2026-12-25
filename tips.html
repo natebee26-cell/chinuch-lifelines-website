@@ -407,6 +407,19 @@
   .account-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 14px; }
   .account-links button { border: 0; background: none; font: inherit; font-weight: 600; font-size: .95rem; color: var(--green); padding: 10px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .member { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -30px 0 22px; font-size: 1.05rem; font-weight: 600; }
+  /* Audio tips / Video tips headings and the Vimeo video cards */
+  .tips-head { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 8px 0 18px; }
+  .tips-head + .tips-glass:has(.tips.visitors) { margin-top: 40px; }
+  .tips-head.video-head { margin-top: 64px; }
+  .vplay { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--green-deep); }
+  .vplay img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .vplay .go { position: absolute; left: 14px; bottom: 14px; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .vplay:hover .go { transform: scale(1.06); }
+  .soon-media { position: relative; background: var(--green-deep); }
+  .soon-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.72); }
+  .soon-media .go { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--green-deep); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .vframe { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .locked { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--green-deep); }
   .locked img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .4; }
   .locked:active img { opacity: .55; }
@@ -528,6 +541,7 @@
     </div>
     <div class="member" id="member" hidden><span id="member-name">Welcome!</span></div>
     <noscript><p class="lead">Please turn on JavaScript to log in and watch the tips.</p></noscript>
+    <h2 class="tips-head">Audio <em>tips</em></h2>
     <!-- Glass box: only shows for visitors (the CSS looks for .tips.visitors), members get the plain grid -->
     <div class="tips-glass"><div class="glass-box">
       <div class="pane back"></div><div class="pane floor"></div><div class="pane left"></div><div class="pane right"></div>
@@ -669,6 +683,64 @@
         </div>
       </article>
     </template>
+    <!-- Video tips: real talking videos on Vimeo (members only, same lock as the audio tips). Add new video tips at the end of this list. -->
+    <h2 class="tips-head video-head" id="video-tips">Video <em>tips</em></h2>
+    <div class="tips-glass"><div class="glass-box">
+      <div class="pane back"></div><div class="pane floor"></div><div class="pane left"></div><div class="pane right"></div>
+      <div class="tips" id="video-grid"></div>
+      <div class="pane top"></div><div class="pane front"><i class="glare"></i><i class="stamp"></i></div><i class="flare"></i>
+    </div></div>
+    <template id="video-list">
+      <article class="tip">
+        <button class="vplay" type="button" data-vimeo="1243465882" aria-label="Play Video Tip 1: Where Are You Going?"><img src="assets/tips/video-tip01-where-are-you-going.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span></button>
+        <div class="meta">
+          <span class="no">Video Tip 1</span>
+          <h2>Where Are You Going?</h2>
+          <span class="len">1:15</span>
+        </div>
+      </article>
+      <article class="tip">
+        <button class="vplay" type="button" data-vimeo="1257336973" aria-label="Play Video Tip 2: Reality Test"><img src="assets/tips/video-tip02-reality-test-cover-clean.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span></button>
+        <div class="meta">
+          <span class="no">Video Tip 2</span>
+          <h2>Reality Test</h2>
+          <span class="len">2:03</span>
+        </div>
+      </article>
+      <!-- Next video tips: locked for everyone until their day (no video link here on purpose) -->
+      <article class="tip soon">
+        <div class="soon-media"><img src="assets/tips/video-tip03-repetition.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v2.6H5.6A1.6 1.6 0 0 0 4 11.2v9.4a1.6 1.6 0 0 0 1.6 1.6h12.8a1.6 1.6 0 0 0 1.6-1.6v-9.4a1.6 1.6 0 0 0-1.6-1.6h-1.2V7A5.2 5.2 0 0 0 12 1.8zm-3 7.8V7a3 3 0 1 1 6 0v2.6H9z"/></svg></span></div>
+        <div class="meta">
+          <span class="no">Video Tip 3</span>
+          <h2>Repetition, Repetition, Repetition</h2>
+          <span class="len">🔒 Coming Tuesday · 1:50</span>
+        </div>
+      </article>
+      <article class="tip soon">
+        <div class="soon-media"><img src="assets/tips/video-tip04-positive-words-add-up.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v2.6H5.6A1.6 1.6 0 0 0 4 11.2v9.4a1.6 1.6 0 0 0 1.6 1.6h12.8a1.6 1.6 0 0 0 1.6-1.6v-9.4a1.6 1.6 0 0 0-1.6-1.6h-1.2V7A5.2 5.2 0 0 0 12 1.8zm-3 7.8V7a3 3 0 1 1 6 0v2.6H9z"/></svg></span></div>
+        <div class="meta">
+          <span class="no">Video Tip 4</span>
+          <h2>Positive Words Add Up</h2>
+          <span class="len">🔒 Coming January 5 · 1:37</span>
+        </div>
+      </article>
+      <article class="tip soon">
+        <div class="soon-media"><img src="assets/tips/video-tip05-the-fcl-menu.jpg" alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v2.6H5.6A1.6 1.6 0 0 0 4 11.2v9.4a1.6 1.6 0 0 0 1.6 1.6h12.8a1.6 1.6 0 0 0 1.6-1.6v-9.4a1.6 1.6 0 0 0-1.6-1.6h-1.2V7A5.2 5.2 0 0 0 12 1.8zm-3 7.8V7a3 3 0 1 1 6 0v2.6H9z"/></svg></span></div>
+        <div class="meta">
+          <span class="no">Video Tip 5</span>
+          <h2>The FCL Menu</h2>
+          <span class="len">🔒 Coming January 12 · 2:07</span>
+        </div>
+      </article>
+      <article class="tip soon">
+        <div class="soon-media"><img src="assets/tips/video-tip06-smile.jpg" alt="Smile" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v2.6H5.6A1.6 1.6 0 0 0 4 11.2v9.4a1.6 1.6 0 0 0 1.6 1.6h12.8a1.6 1.6 0 0 0 1.6-1.6v-9.4a1.6 1.6 0 0 0-1.6-1.6h-1.2V7A5.2 5.2 0 0 0 12 1.8zm-3 7.8V7a3 3 0 1 1 6 0v2.6H9z"/></svg></span></div>
+        <div class="meta">
+          <span class="no">Video Tip 6</span>
+          <h2>Smile</h2>
+          <span class="len">🔒 Coming January 19 · 1:37</span>
+        </div>
+      </article>
+    </template>
   </div>
 </section>
 
@@ -685,6 +757,6 @@
 <script src="assets/whatsapp.js?v=1"></script>
 <script src="assets/signup.js?v=6"></script>
 <script src="assets/share.js?v=1"></script>
-<script type="module" src="assets/account.js?v=9"></script>
+<script type="module" src="assets/account.js?v=10"></script>
 </body>
 </html>
