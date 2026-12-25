@@ -12,6 +12,7 @@ const LIST = '263077390663059'; // the free email list in Jotform (the daily tip
 const $ = (id) => document.getElementById(id);
 const box = $('account'), form = $('account-form'), note = $('account-note');
 const grid = $('tips-grid'), list = $('tips-list');
+const vgrid = $('video-grid'), vlist = $('video-list');
 let mode = 'join', auth, fb, joining = false, remember;
 
 const WORDS = {
@@ -48,20 +49,40 @@ function show(next) {
 }
 
 // Visitors see each tip's picture and title with a lock; members get the real players.
-function draw(member) {
-  const tips = list.content.cloneNode(true);
-  if (!member) tips.querySelectorAll('.tip').forEach((tip) => {
-    const video = tip.querySelector('video'), b = document.createElement('button');
+function lock(tips) {
+  tips.querySelectorAll('.tip').forEach((tip) => {
+    const media = tip.querySelector('video, .vplay');
+    if (!media) return; // the next video tip is locked for everyone until its day
+    const b = document.createElement('button');
     b.type = 'button'; b.className = 'locked';
     b.setAttribute('aria-label', 'Members only. Join free to watch: ' + tip.querySelector('h2').textContent);
-    const img = new Image(); img.src = video.getAttribute('poster'); img.alt = '';
+    const img = new Image(); img.src = media.getAttribute('poster') || media.querySelector('img').getAttribute('src'); img.alt = '';
     b.append(img);
     b.onclick = () => { box.scrollIntoView(); form.elements[mode === 'join' ? 'fullname' : 'email'].focus({ preventScroll: true }); };
-    video.replaceWith(b);
+    media.replaceWith(b);
     tip.querySelector('.share')?.remove(); // sharing is for members
   });
-  grid.classList.toggle('visitors', !member); // shows the Members only stamp
-  grid.replaceChildren(tips);
+}
+
+// Video tips (Vimeo): members tap the picture and the Vimeo player loads in its place.
+function playVimeo(btn) {
+  const f = document.createElement('iframe'), box = document.createElement('div');
+  f.src = 'https://player.vimeo.com/video/' + btn.dataset.vimeo + '?title=0&byline=0&portrait=0&autoplay=1';
+  f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+  f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
+  box.className = 'vframe'; box.append(f);
+  btn.replaceWith(box);
+}
+
+function draw(member) {
+  for (const [g, l] of [[grid, list], [vgrid, vlist]]) {
+    if (!g || !l) continue;
+    const tips = l.content.cloneNode(true);
+    if (!member) lock(tips);
+    else tips.querySelectorAll('.vplay').forEach((b) => { b.onclick = () => playVimeo(b); });
+    g.classList.toggle('visitors', !member); // shows the Members only stamp
+    g.replaceChildren(tips);
+  }
 }
 
 function state(user) {
