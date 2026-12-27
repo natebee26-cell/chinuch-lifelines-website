@@ -206,6 +206,7 @@
   /* Free tip: a silent loop of the cars driving to Success; tapping it plays the real video */
   .tip-loop { position: absolute; inset: 0; display: grid; place-items: center; }
   .tip-loop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tip-loop .anim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tip-loop .end { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
   .tip-loop.done .end { opacity: 1; }
   .tip-loop .go { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--green-deep); box-shadow: 0 4px 14px rgba(0,0,0,.45); transition: transform .2s ease; }
@@ -848,7 +849,7 @@
     <h2>Parenting Made <em>Easier!</em></h2>
     <p class="lead">Short daily video tips from Rabbi Brezak, to make parenting easier for you.<br>Watch this free tip</p>
     <div class="videos one">
-      <div class="video"><h3>Tip #1 - “Where are you going?”</h3><div class="frame player"><a class="tip-loop" id="tip-loop" href="https://vimeo.com/1243465882" aria-label="Play Tip #1: Where are you going?"><video src="assets/tip1-loop.mp4" poster="assets/tip1-loop.jpg" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><img class="end" src="assets/tip1-poster.jpg?v=4" alt="" loading="lazy" width="1600" height="960"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span></a></div><div class="share" data-tip="where-are-you-going" data-title="Where Are You Going?"><button type="button">Share</button></div></div>
+      <div class="video"><h3>Tip #1 - “Where are you going?”</h3><div class="frame player"><a class="tip-loop" id="tip-loop" href="https://vimeo.com/1243465882" aria-label="Play Tip #1: Where are you going?"><video src="assets/tip1-loop.mp4" poster="assets/tip1-loop.jpg" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><img class="end" src="assets/tip1-poster.jpg?v=4" alt="" loading="lazy" width="1600" height="960"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span></a></div><div class="share" data-tip="where-are-you-going" data-title="Where Are You Going?"><button type="button">Share</button></div></div>
     </div>
   </div>
 </section>
@@ -1035,25 +1036,43 @@
 (() => {
   const a = document.getElementById('tip-loop'), v = a.querySelector('video');
   // cars for 4 s -> 1 s fade -> poster for about 3 s -> cars again, for as long as it is on screen.
-  // The turns run on a timer, not on the video's own events, so they also work where a phone
-  // refuses to play the clip by itself (Low Power Mode, Reduce Motion): there the cars' still picture takes the turn.
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let on = false, t;
+  // The 4 s start only when the cars really move, so a slow connection doesn't use up their turn.
+  // Phones in Low Power Mode refuse to start any video by itself: there a moving picture (webp) of the same clip plays instead.
+  // No reduced-motion rule here on purpose: it froze the cars on phones.
+  let on = false, t, turn = 0, clip, url, img;
+  v.muted = true;
   v.defaultPlaybackRate = v.playbackRate = .9; // slowed a little: the 4.4 s clip runs just under 5 s
-  const cars = () => {
-    a.classList.remove('done');
-    if (!still) { try { v.currentTime = 0; } catch {} v.play()?.catch(() => {}); }
-    t = setTimeout(poster, 4000);
+  const moving = async (n) => { // a new address each turn makes the picture start from the first frame
+    clip ??= fetch('assets/tip1-loop.webp').then(r => { if (!r.ok) throw r.status; return r.blob(); });
+    const b = await clip.catch(() => { clip = null; });
+    if (n !== turn || !b) return;
+    if (!img) { img = new Image(); img.className = 'anim'; img.alt = ''; v.after(img); }
+    const old = url; img.src = url = URL.createObjectURL(b);
+    if (old) URL.revokeObjectURL(old);
+    await img.decode?.().catch(() => {});
   };
-  const poster = () => { a.classList.add('done'); t = setTimeout(cars, 4000); };
+  const cars = async () => {
+    const n = ++turn;
+    if (!img) a.classList.remove('done');
+    t = setTimeout(poster, 12000); // if nothing loads, the poster still gets its turn
+    if (clip) await moving(n);
+    else {
+      try { v.currentTime = 0; } catch {}
+      try { await v.play(); } catch (e) { if (n === turn && e.name === 'NotAllowedError') await moving(n); }
+    }
+    if (n !== turn) return;
+    a.classList.remove('done');
+    clearTimeout(t); t = setTimeout(poster, 4000);
+  };
+  const poster = () => { turn++; a.classList.add('done'); t = setTimeout(cars, 4000); };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting === on) return;
-    on = e.isIntersecting; clearTimeout(t);
+    on = e.isIntersecting; clearTimeout(t); turn++;
     if (on) cars(); else v.pause();
   }, { threshold: .25 }).observe(a);
   a.onclick = (e) => {
     if (e.metaKey || e.ctrlKey) return;
-    e.preventDefault(); clearTimeout(t);
+    e.preventDefault(); clearTimeout(t); turn++;
     const f = document.createElement('iframe');
     f.src = 'https://player.vimeo.com/video/1243465882?title=0&byline=0&portrait=0&autoplay=1';
     f.title = 'Tip #1: Where Are You Going?';
