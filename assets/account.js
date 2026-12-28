@@ -74,12 +74,25 @@ function playVimeo(btn) {
   btn.replaceWith(box);
 }
 
+// Audio tips: members see the same picture + play button as the video tips; a tap puts the player in its place.
+function cover(tips) {
+  tips.querySelectorAll('.tip video').forEach((v) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'vplay';
+    b.setAttribute('aria-label', 'Play ' + v.closest('.tip').querySelector('.no').textContent + ': ' + v.closest('.tip').querySelector('h2').textContent);
+    b.innerHTML = '<img alt="" loading="lazy" width="854" height="480"><span class="go"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span>';
+    b.firstChild.src = v.getAttribute('poster');
+    b.onclick = () => { b.replaceWith(v); v.focus(); v.play().catch(() => {}); };
+    v.replaceWith(b);
+  });
+}
+
 function draw(member) {
   for (const [g, l] of [[grid, list], [vgrid, vlist]]) {
     if (!g || !l) continue;
     const tips = l.content.cloneNode(true);
     if (!member) lock(tips);
-    else tips.querySelectorAll('.vplay').forEach((b) => { b.onclick = () => playVimeo(b); });
+    else { tips.querySelectorAll('.vplay').forEach((b) => { b.onclick = () => playVimeo(b); }); cover(tips); }
     g.classList.toggle('visitors', !member); // shows the Members only stamp
     g.replaceChildren(tips);
   }

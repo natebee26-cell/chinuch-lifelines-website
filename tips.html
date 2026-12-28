@@ -430,18 +430,24 @@
   .tip .no { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--green); font-weight: 700; }
   .tip h2 { font-size: 1.9rem; margin: 6px 0 4px; }
   .tip .len { color: var(--muted); font-size: .9rem; }
-  /* More than 3 tips: 4 in a row, smaller. 10 or more: small thumbnails, about 10 in a row (fewer on small screens). */
+  /* More than 3 tips: 4 in a row, smaller. 10 or more (the audio tips): the same card at about half the size, 6 in a row (2 on phones). */
   .tips:has(> .tip:nth-child(4)) { grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .tips:has(> .tip:nth-child(4)) .tip { border-radius: 18px; }
   .tips:has(> .tip:nth-child(4)) .tip .meta { padding: 12px 14px 14px; }
   .tips:has(> .tip:nth-child(4)) .tip h2 { font-size: 1.3rem; }
-  .tips:has(> .tip:nth-child(10)) { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
-  .tips:has(> .tip:nth-child(10)) .tip { border-radius: 10px; }
-  .tips:has(> .tip:nth-child(10)) .tip .meta { padding: 6px 8px 8px; }
-  .tips:has(> .tip:nth-child(10)) .tip .no { font-size: .6rem; letter-spacing: .08em; }
-  .tips:has(> .tip:nth-child(10)) .tip h2 { font-size: .85rem; line-height: 1.15; }
-  .tips:has(> .tip:nth-child(10)) .tip .len { font-size: .7rem; }
-  @media (max-width: 700px) { .tips:has(> .tip:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } .tips:has(> .tip:nth-child(10)) { grid-template-columns: repeat(3, 1fr); } }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .tip { border-radius: 14px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .tip .meta { padding: 10px 12px 12px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .tip .no { font-size: .66rem; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .tip h2 { font-size: 1.12rem; line-height: 1.15; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .tip .len { font-size: .8rem; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .vplay .go { left: 8px; bottom: 8px; width: 34px; height: 34px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .vplay .go svg { width: 19px; height: 19px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .share { gap: 6px; margin-top: 10px; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .share button { flex: 1; padding: 6px 4px; font-size: .8rem; }
+  @media (max-width: 960px) { .tips:not(.visitors):has(> .tip:nth-child(10)) { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 700px) { .tips:has(> .tip:nth-child(4)), .tips:not(.visitors):has(> .tip:nth-child(10)) { grid-template-columns: repeat(2, 1fr); } }
+  .tips-give { margin-top: 48px; text-align: center; }
   /* Visitors: 3 videos in a row at every size, with one long "Members only" rubber stamp across them */
   .tips { container-type: inline-size; }
   .tips.visitors { --gap: 24px; position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--gap) !important; }
@@ -488,10 +494,10 @@
       <ul>
         <li><a href="index.html#webinars">Webinars</a></li><li><a href="tips.html" aria-current="page">Tips</a></li>
         <li><a href="programs.html">Books &amp; Programs</a></li>
-        <li><a href="mentor-training.html">Become a Coach</a></li>
         <li><a href="index.html#rabbi">Rabbi Brezak</a></li>
         <li><a href="index.html#reviews">Reviews</a></li>
         <li><a href="https://torahanytime.com/speakers/889" target="_blank" rel="noopener">TorahAnytime</a></li>
+        <li><a href="donate.html">Donate</a></li>
       </ul>
       <div class="nav-right">
         <a class="login" href="tips.html#join">Sign up / Log in</a>
@@ -503,11 +509,10 @@
       <a href="index.html#webinars">Webinars</a>
       <a href="tips.html">Tips</a>
       <a href="programs.html">Books &amp; Programs</a>
-      <a href="mentor-training.html">Become a Coach</a>
       <a href="index.html#rabbi">Rabbi Brezak</a>
       <a href="index.html#reviews">Reviews</a>
       <a href="https://torahanytime.com/speakers/889" target="_blank" rel="noopener">TorahAnytime</a>
-      <a href="index.html#join"><b>Unlock the tips, free</b></a>
+      <a href="donate.html">Donate</a>
     </div>
     <div class="page-head">
       <span class="tag on-dark">Parenting Made Easier</span>
@@ -741,6 +746,7 @@
         </div>
       </article>
     </template>
+    <p class="tips-give"><a class="pill pill-cta pill-lg" href="donate.html">Donate or sponsor a tip</a></p>
   </div>
 </section>
 
@@ -757,6 +763,6 @@
 <script src="assets/whatsapp.js?v=1"></script>
 <script src="assets/signup.js?v=6"></script>
 <script src="assets/share.js?v=1"></script>
-<script type="module" src="assets/account.js?v=10"></script>
+<script type="module" src="assets/account.js?v=11"></script>
 </body>
 </html>
