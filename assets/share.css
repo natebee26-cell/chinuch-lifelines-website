@@ -1,5 +1,6 @@
 /* Share and Embed buttons (tips.html and the tip share pages) */
-.share button { min-height: 40px; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: transform .1s ease-out; }
-.share button:active { transform: scale(.97); }
-.share button:hover { border-color: var(--green); }
-.tip .share { display: flex; gap: 8px; margin-top: 16px; }
+.share button, .tip .share a { min-height: 40px; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: transform .1s ease-out; }
+.share button:active, .tip .share a:active { transform: scale(.97); }
+.share button:hover, .tip .share a:hover { border-color: var(--green); }
+.tip .share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tip .share a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

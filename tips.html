@@ -444,7 +444,7 @@
   .tips:not(.visitors):has(> .tip:nth-child(10)) .vplay .go { left: 8px; bottom: 8px; width: 34px; height: 34px; }
   .tips:not(.visitors):has(> .tip:nth-child(10)) .vplay .go svg { width: 19px; height: 19px; }
   .tips:not(.visitors):has(> .tip:nth-child(10)) .share { gap: 6px; margin-top: 10px; }
-  .tips:not(.visitors):has(> .tip:nth-child(10)) .share button { flex: 1; padding: 6px 4px; font-size: .8rem; }
+  .tips:not(.visitors):has(> .tip:nth-child(10)) .share :is(button, a) { flex: 1; padding: 6px 4px; font-size: .8rem; }
   @media (max-width: 960px) { .tips:not(.visitors):has(> .tip:nth-child(10)) { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 700px) { .tips:has(> .tip:nth-child(4)), .tips:not(.visitors):has(> .tip:nth-child(10)) { grid-template-columns: repeat(2, 1fr); } }
   .tips-give { margin-top: 48px; text-align: center; }
@@ -483,7 +483,7 @@
 </style>
 <script src="assets/track.js?v=7" defer></script>
 <link rel="stylesheet" href="assets/login.css?v=3">
-<link rel="stylesheet" href="assets/share.css?v=1">
+<link rel="stylesheet" href="assets/share.css?v=2">
 </head>
 <body>
 
@@ -563,7 +563,7 @@
           <span class="no">Tip 01</span>
           <h2>A Little Bit of Positive</h2>
           <span class="len">1:04</span>
-          <div class="share" data-tip="01" data-title="A Little Bit of Positive"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="01" data-title="A Little Bit of Positive"><button type="button">Share</button><a href="assets/tips/tip01-a-little-bit-of-positive.mp4" download="Chinuch LifeLines - tip01-a-little-bit-of-positive.mp4" aria-label="Download Tip 01: A Little Bit of Positive">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -575,7 +575,7 @@
           <span class="no">Tip 02</span>
           <h2>Positive Ideas to Start With</h2>
           <span class="len">1:02</span>
-          <div class="share" data-tip="02" data-title="Positive Ideas to Start With"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="02" data-title="Positive Ideas to Start With"><button type="button">Share</button><a href="assets/tips/tip02-positive-ideas-to-start-with.mp4" download="Chinuch LifeLines - tip02-positive-ideas-to-start-with.mp4" aria-label="Download Tip 02: Positive Ideas to Start With">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -587,7 +587,7 @@
           <span class="no">Tip 03</span>
           <h2>Are You a Good Parent?</h2>
           <span class="len">1:05</span>
-          <div class="share" data-tip="03" data-title="Are You a Good Parent?"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="03" data-title="Are You a Good Parent?"><button type="button">Share</button><a href="assets/tips/tip03-are-you-a-good-parent.mp4" download="Chinuch LifeLines - tip03-are-you-a-good-parent.mp4" aria-label="Download Tip 03: Are You a Good Parent?">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -599,7 +599,7 @@
           <span class="no">Tip 04</span>
           <h2>A Better Parent</h2>
           <span class="len">1:05</span>
-          <div class="share" data-tip="04" data-title="A Better Parent"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="04" data-title="A Better Parent"><button type="button">Share</button><a href="assets/tips/tip04-a-better-parent.mp4" download="Chinuch LifeLines - tip04-a-better-parent.mp4" aria-label="Download Tip 04: A Better Parent">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -611,7 +611,7 @@
           <span class="no">Tip 05</span>
           <h2>Time to Recharge</h2>
           <span class="len">1:02</span>
-          <div class="share" data-tip="05" data-title="Time to Recharge"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="05" data-title="Time to Recharge"><button type="button">Share</button><a href="assets/tips/tip05-time-to-recharge.mp4" download="Chinuch LifeLines - tip05-time-to-recharge.mp4" aria-label="Download Tip 05: Time to Recharge">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -623,7 +623,7 @@
           <span class="no">Tip 06</span>
           <h2>When There’s a Will</h2>
           <span class="len">1:02</span>
-          <div class="share" data-tip="06" data-title="When There’s a Will"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="06" data-title="When There’s a Will"><button type="button">Share</button><a href="assets/tips/tip06-when-theres-a-will.mp4" download="Chinuch LifeLines - tip06-when-theres-a-will.mp4" aria-label="Download Tip 06: When There’s a Will">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -635,7 +635,7 @@
           <span class="no">Tip 07</span>
           <h2>Button Pressing</h2>
           <span class="len">0:58</span>
-          <div class="share" data-tip="07" data-title="Button Pressing"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="07" data-title="Button Pressing"><button type="button">Share</button><a href="assets/tips/tip07-button-pressing.mp4" download="Chinuch LifeLines - tip07-button-pressing.mp4" aria-label="Download Tip 07: Button Pressing">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -647,7 +647,7 @@
           <span class="no">Tip 08</span>
           <h2>The First Step</h2>
           <span class="len">1:02</span>
-          <div class="share" data-tip="08" data-title="The First Step"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="08" data-title="The First Step"><button type="button">Share</button><a href="assets/tips/tip08-the-first-step.mp4" download="Chinuch LifeLines - tip08-the-first-step.mp4" aria-label="Download Tip 08: The First Step">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -659,7 +659,7 @@
           <span class="no">Tip 09</span>
           <h2>Easy Does It (Part 1)</h2>
           <span class="len">1:02</span>
-          <div class="share" data-tip="09" data-title="Easy Does It (Part 1)"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="09" data-title="Easy Does It (Part 1)"><button type="button">Share</button><a href="assets/tips/tip09-easy-does-it-part-1.mp4" download="Chinuch LifeLines - tip09-easy-does-it-part-1.mp4" aria-label="Download Tip 09: Easy Does It (Part 1)">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -671,7 +671,7 @@
           <span class="no">Tip 10</span>
           <h2>Easy Does It (Part 2)</h2>
           <span class="len">1:04</span>
-          <div class="share" data-tip="10" data-title="Easy Does It (Part 2)"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="10" data-title="Easy Does It (Part 2)"><button type="button">Share</button><a href="assets/tips/tip10-easy-does-it-part-2.mp4" download="Chinuch LifeLines - tip10-easy-does-it-part-2.mp4" aria-label="Download Tip 10: Easy Does It (Part 2)">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -683,7 +683,7 @@
           <span class="no">Tip 11</span>
           <h2>Easy Does It (Part 3)</h2>
           <span class="len">0:54</span>
-          <div class="share" data-tip="11" data-title="Easy Does It (Part 3)"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="11" data-title="Easy Does It (Part 3)"><button type="button">Share</button><a href="assets/tips/tip11-easy-does-it-part-3.mp4" download="Chinuch LifeLines - tip11-easy-does-it-part-3.mp4" aria-label="Download Tip 11: Easy Does It (Part 3)">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
       <article class="tip">
@@ -695,7 +695,7 @@
           <span class="no">Tip 12</span>
           <h2>Easy Does It (Part 4)</h2>
           <span class="len">0:44</span>
-          <div class="share" data-tip="12" data-title="Easy Does It (Part 4)"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>
+          <div class="share" data-tip="12" data-title="Easy Does It (Part 4)"><button type="button">Share</button><a href="assets/tips/tip12-easy-does-it-part-4.mp4" download="Chinuch LifeLines - tip12-easy-does-it-part-4.mp4" aria-label="Download Tip 12: Easy Does It (Part 4)">Download</a><button type="button" data-embed>Embed</button></div>
         </div>
       </article>
     </template>
