@@ -193,6 +193,7 @@
   <nav class="ap-nav" aria-label="Sections">
     <div class="ap-seg">
       <button type="button" class="is-on" data-go="overview" aria-pressed="true">Visitors &amp; sales</button>
+      <button type="button" data-go="members" aria-pressed="false">Members</button>
       <button type="button" data-go="stats" aria-pressed="false">Statistics</button>
       <button type="button" data-go="attention" aria-pressed="false">Attention</button>
       <button type="button" data-go="sales" aria-pressed="false">All forms</button>
@@ -237,6 +238,29 @@
           <div><span>Buy-button clicks</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="buy_kpis" data-field="value" data-where="metric=buy_clicks">—</b></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="ap-sec" id="members">
+    <div class="ap-card" id="members-card">
+      <p class="ap-kicker ap-k-teal">Members</p>
+      <div class="ap-duo">
+        <div id="members-total">
+          <b class="ap-big dash-skeleton" data-draw="val" data-fmt="int" data-source="members_total" data-field="value" data-where="metric=total">—</b>
+          <p class="ap-big-l">membership sign-ups since December 16, 2026</p>
+        </div>
+        <div id="members-visits">
+          <p class="ap-list-h" style="margin-bottom:0.5rem;">Members who visited while signed in</p>
+          <div class="ap-mini">
+            <div><span>Last 24 hours</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=day">—</b></div>
+            <div><span>Last 7 days</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=week">—</b></div>
+            <div><span>Last 30 days</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=month">—</b></div>
+          </div>
+          <div class="ap-total" id="members-often"><span>Days each of them visited, last 30 days (average)</span><b class="dash-skeleton" data-draw="val" data-fmt="one" data-source="member_visits" data-field="value" data-where="metric=days_each">—</b></div>
+        </div>
+      </div>
+      <p class="ap-tile-n">Sign-ups come from the membership list. Until December 18 people could also join by email only, and they are counted too. Visits are counted from December 28, 2026.</p>
     </div>
   </section>
 
@@ -343,7 +367,7 @@
     return rows.filter((r) => r.days === d);
   };
   window.apWords = { 1: 'last 24 hours', 7: 'last 7 days', 30: 'last 30 days', 90: 'last 90 days' };
-  window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
+  window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, one: (v) => d3.format('.1f')(Number(v) || 0), text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
 
   // ---------- PostHog answer → rows ----------
   dash.loader('behavior', {
@@ -450,6 +474,25 @@
     description: 'Total seconds each page section was on screen, largest first.',
     inputs: ['behavior'],
     fn: (behavior) => behavior.filter((r) => r.kind === 'section' && r.sub).map((r) => ({ page: r.label, section: r.sub, seconds: r.val, views: r.n })).sort((a, b) => b.seconds - a.seconds).slice(0, 12),
+  });
+
+  dash.calc('members_total', {
+    title: 'Membership sign-ups since December 16, 2026',
+    description: 'Total of the Jotform list every new membership is added to (263077390663059), minus the 23 people already on it when December 16 began.',
+    inputs: ['forms'],
+    fn: (forms) => { const f = forms.find((r) => String(r.id) === '263077390663059'); return [{ metric: 'total', value: f ? f.submissions - 23 : null }]; },
+  });
+
+  dash.calc('member_visits', {
+    title: 'Members who visited while signed in',
+    description: 'Different members seen in the last 24 hours, 7 days and 30 days, and on how many different days each of them came, on average, in the last 30 days.',
+    inputs: ['behavior'],
+    fn: (behavior) => {
+      const row = (k) => behavior.find((r) => r.kind === 'member' && r.label === k);
+      const m = row('month');
+      return ['day', 'week', 'month'].map((k) => ({ metric: k, value: row(k) ? row(k).users : null }))
+        .concat([{ metric: 'days_each', value: m && m.users ? m.val / m.users : null }]);
+    },
   });
 
   dash.calc('purchases', {

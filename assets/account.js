@@ -109,6 +109,7 @@ function state(user) {
     localStorage.removeItem('cl_member'); sessionStorage.removeItem('cl_member');
     if (user) (short ? sessionStorage : localStorage).setItem('cl_member', '1');
   } catch {}
+  window.trackMember?.(user && user.uid); // visit count for the dashboard (assets/track.js)
   showLogin();
   draw(!!user);
 }

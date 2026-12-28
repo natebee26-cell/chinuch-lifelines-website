@@ -60,6 +60,7 @@ form.addEventListener('submit', async (e) => {
     // Adds them to the daily tip list. The membership works even if this fails.
     fetch('https://submit.jotform.com/submit/' + LIST + '/', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formID: LIST, q3_email: email }) }).catch(() => {});
     try { localStorage.setItem('cl_member', '1'); } catch {}
+    window.trackMember?.(user.uid); // visit count for the dashboard (assets/track.js)
     window.showLogin?.(); // top button becomes "Sign out" (assets/login.js)
     buttons();
     form.reset();

@@ -165,16 +165,19 @@
         </div>
       </div>
       <div class="ap-sum-row ap-tiphost" id="sum-visitors" tabindex="0"><span>People visited <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="behavior" data-field="users" data-where="kind=total" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="visittip" data-source="behavior"></div></div>
-      <div class="ap-sum-row ap-tiphost" id="sum-sales" tabindex="0"><span>Sales <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinars_sold webinar_revenue"></div></div>
-      <div class="ap-sum-row ap-tiphost" id="sum-signups" tabindex="0"><span>Free sign-ups <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
+      <div class="ap-sum-row ap-tiphost" id="sum-sales" tabindex="0"><span>Sales <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinar_range webinar_revenue"></div></div>
+      <div class="ap-sum-row ap-tiphost" id="sum-signups" tabindex="0"><span>Free memberships <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
+      <div class="ap-sum-row ap-tiphost" id="sum-donations" tabindex="0"><span>Donations <small><span data-draw="range">—</span></small> <span class="ap-tip-cue">ⓘ</span></span><b data-draw="val" data-fmt="usd" data-source="donation_cats" data-field="amount" data-where="category=All%20donations" class="dash-skeleton">—</b><div class="ap-tip" role="tooltip" data-draw="donatetip" data-source="donation_cats donation_list"></div></div>
     </div>
   </header>
 
   <nav class="ap-nav" aria-label="Sections">
     <div class="ap-seg">
       <button type="button" class="is-on" data-go="overview" aria-pressed="true">Visitors &amp; sales</button>
+      <button type="button" data-go="members" aria-pressed="false">Members</button>
       <button type="button" data-go="stats" aria-pressed="false">Statistics</button>
       <button type="button" data-go="attention" aria-pressed="false">Attention</button>
+      <button type="button" data-go="donations" aria-pressed="false">Donations</button>
       <button type="button" data-go="sales" aria-pressed="false">All forms</button>
     </div>
   </nav>
@@ -201,22 +204,45 @@
         <p class="ap-kicker ap-k-gold">Sales &amp; sign-ups · <span data-draw="range">—</span></p>
         <p class="ap-tile-n ap-since" data-draw="salesince" data-source="forms_new" hidden></p>
         <div class="ap-pair">
-          <div class="ap-tiphost ap-tip-l" id="card-sales" tabindex="0"><b class="ap-big dash-skeleton" data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders">—</b><p class="ap-big-l">sales <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinars_sold webinar_revenue"></div></div>
-          <div class="ap-tiphost ap-tip-l" id="card-signups" tabindex="0"><b class="ap-big ap-big-teal dash-skeleton" data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups">—</b><p class="ap-big-l">free sign-ups <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
+          <div class="ap-tiphost ap-tip-l" id="card-sales" tabindex="0"><b class="ap-big dash-skeleton" data-draw="val" data-fmt="int" data-source="purchase_total" data-field="value" data-where="metric=orders">—</b><p class="ap-big-l">sales <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="saletip" data-source="purchases webinar_range webinar_revenue"></div></div>
+          <div class="ap-tiphost ap-tip-l" id="card-signups" tabindex="0"><b class="ap-big ap-big-teal dash-skeleton" data-draw="val" data-fmt="int" data-source="signup_total" data-field="value" data-where="metric=signups">—</b><p class="ap-big-l">free memberships <span class="ap-tip-cue">ⓘ</span></p><div class="ap-tip" role="tooltip" data-draw="signtip" data-source="signups"></div></div>
         </div>
         <p class="ap-list-h">What was purchased</p>
         <div class="ap-list" data-draw="buylist" data-source="purchases"></div>
-        <p class="ap-list-h" style="margin-top:1rem;">Webinars sold · since Nov 8</p>
-        <div class="ap-list" data-draw="websold" data-source="webinars_sold"></div>
-        <p class="ap-empty" data-empty="webinars_sold" hidden>No webinars sold yet.</p>
+        <p class="ap-list-h" style="margin-top:1rem;">Webinars sold · <span data-draw="range">—</span></p>
+        <div class="ap-list" data-draw="websold" data-source="webinar_range"></div>
+        <p class="ap-empty" data-empty="webinar_range" hidden>No webinars sold in this time range.</p>
         <div class="ap-total" id="money-in"><span>Total money in from webinars</span><b class="dash-skeleton" data-draw="val" data-fmt="usd" data-source="webinar_revenue" data-field="value" data-where="metric=revenue">—</b></div>
-        <p class="ap-tile-n">Webinar list from Jotform, updated twice a day.</p>
-        <p class="ap-list-h" style="margin-top:1rem;">What people signed up for</p>
+        <p class="ap-tile-n">Webinar list from Jotform, updated every night.</p>
+        <p class="ap-list-h" style="margin-top:1rem;">Free memberships</p>
         <div class="ap-list" data-draw="signlist" data-source="signups"></div>
         <div class="ap-mini ap-mini-2">
           <div><span>Buy-button clicks</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="buy_kpis" data-field="value" data-where="metric=buy_clicks">—</b></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="ap-sec" id="members">
+    <div class="ap-card" id="members-card">
+      <p class="ap-kicker ap-k-teal">Members</p>
+      <div class="ap-duo">
+        <div id="members-total">
+          <b class="ap-big dash-skeleton" data-draw="val" data-fmt="int" data-source="members_total" data-field="value" data-where="metric=total">—</b>
+          <p class="ap-big-l">membership sign-ups since December 16, 2026</p>
+        </div>
+        <div id="members-visits">
+          <p class="ap-list-h" style="margin-bottom:0.5rem;">Members who visited while signed in</p>
+          <div class="ap-mini">
+            <div><span>Last 24 hours</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=day">—</b></div>
+            <div><span>Last 7 days</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=week">—</b></div>
+            <div><span>Last 30 days</span><b class="dash-skeleton" data-draw="val" data-fmt="int" data-source="member_visits" data-field="value" data-where="metric=month">—</b></div>
+          </div>
+          <div class="ap-total" id="members-often"><span>Days each of them visited, last 30 days (average)</span><b class="dash-skeleton" data-draw="val" data-fmt="one" data-source="member_visits" data-field="value" data-where="metric=days_each">—</b></div>
+        </div>
+      </div>
+      <p class="ap-tile-n">Sign-ups come from the membership list. Until December 18 people could also join by email only, and they are counted too. Visits are counted from December 28, 2026.</p>
     </div>
   </section>
 
@@ -285,6 +311,31 @@
     </div>
   </section>
 
+  <!-- DONATIONS -->
+  <section class="ap-sec" id="donations">
+    <h2 class="ap-h2">Donations</h2>
+    <p class="ap-sub">Every gift and what it was for · <span data-draw="range">—</span>.</p>
+    <div class="ap-grid" style="margin-top:0;">
+      <div class="ap-card ap-gold" id="donation-kinds">
+        <h3>By what it was for</h3>
+        <p class="ap-note">Money in and number of gifts for each kind of donation, tip sponsorships included.</p>
+        <div class="ap-list" data-draw="donatelist" data-source="donation_cats"></div>
+        <div class="ap-total" id="donation-total"><span>Total donated</span><b class="dash-skeleton" data-draw="val" data-fmt="usd" data-source="donation_cats" data-field="amount" data-where="category=All%20donations">—</b></div>
+      </div>
+      <div class="ap-card" id="donation-each">
+        <h3>Each donation</h3>
+        <p class="ap-note">Newest first, with the amount and what it was for. Names are left out.</p>
+        <div class="ap-tablebox">
+          <table class="ap-table" data-source="donation_list" data-row-key="key">
+            <thead><tr><th data-field="date">Date</th><th data-field="category">For</th><th data-field="amount_usd" class="r">Amount</th></tr></thead>
+            <tbody data-draw="donaterows"></tbody>
+          </table>
+        </div>
+        <p class="ap-empty" data-empty="donation_list" hidden>No donations in this time range.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ALL FORMS -->
   <section class="ap-sec ap-sales" id="sales">
     <h2 class="ap-h2">All forms &amp; sign-ups</h2>
@@ -308,7 +359,7 @@
     </div>
   </section>
 
-  <p class="ap-foot">Visitor numbers come from PostHog tracking on the website. Sales and sign-ups come from Jotform form totals, saved twice a day. Both follow the time range you pick. The webinar list counts from November 8, 2026.</p>
+  <p class="ap-foot">Visitor numbers come from PostHog tracking on the website. Sales and sign-ups come from Jotform form totals, saved twice a day. Webinar sales and donations come from Jotform every night. Everything follows the time range you pick.</p>
 </div></div>
 
 <script>
@@ -317,12 +368,10 @@
   window.apPick = (rows) => {
     if (!rows.length || rows[0].days === undefined) return rows;
     const d = Number(dash.params().days) || 30;
-    const fr = dash.data('forms_new');
-    if (fr.status === 'ok' && fr.data.some((r) => r.days === d && r.exact === false)) return [];
     return rows.filter((r) => r.days === d);
   };
   window.apWords = { 1: 'last 24 hours', 7: 'last 7 days', 30: 'last 30 days', 90: 'last 90 days' };
-  window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
+  window.apFmt = { int: (v) => fmt(Math.round(Number(v) || 0)), dur, one: (v) => d3.format('.1f')(Number(v) || 0), text: (v) => String(v), usd: (v) => d3.format('$,.2f')(Number(v) || 0) };
 
   // ---------- PostHog answer → rows ----------
   dash.loader('behavior', {
@@ -431,6 +480,25 @@
     fn: (behavior) => behavior.filter((r) => r.kind === 'section' && r.sub).map((r) => ({ page: r.label, section: r.sub, seconds: r.val, views: r.n })).sort((a, b) => b.seconds - a.seconds).slice(0, 12),
   });
 
+  dash.calc('members_total', {
+    title: 'Membership sign-ups since December 16, 2026',
+    description: 'Total of the Jotform list every new membership is added to (263077390663059), minus the 23 people already on it when December 16 began.',
+    inputs: ['forms'],
+    fn: (forms) => { const f = forms.find((r) => String(r.id) === '263077390663059'); return [{ metric: 'total', value: f ? f.submissions - 23 : null }]; },
+  });
+
+  dash.calc('member_visits', {
+    title: 'Members who visited while signed in',
+    description: 'Different members seen in the last 24 hours, 7 days and 30 days, and on how many different days each of them came, on average, in the last 30 days.',
+    inputs: ['behavior'],
+    fn: (behavior) => {
+      const row = (k) => behavior.find((r) => r.kind === 'member' && r.label === k);
+      const m = row('month');
+      return ['day', 'week', 'month'].map((k) => ({ metric: k, value: row(k) ? row(k).users : null }))
+        .concat([{ metric: 'days_each', value: m && m.users ? m.val / m.users : null }]);
+    },
+  });
+
   dash.calc('purchases', {
     title: 'What was purchased',
     description: 'Submissions of the paid forms (webinars, courses, programs, paid membership, donations and sponsorships), grouped by product.',
@@ -455,34 +523,71 @@
   });
 
   dash.calc('signups', {
-    title: 'What people signed up for',
-    description: 'Submissions of the free forms (daily tips & email list, free webinars, Ask Rabbi Brezak, free membership sign-up, consultation requests, mentor training), grouped by what the visitor signed up for.',
-    inputs: ['forms_new'],
-    fn: (forms_new) => {
+    title: 'Free memberships',
+    description: 'People who registered for a free membership on the website. Each new free account is sent to the Jotform form "Website: Free membership list" (263077390663059), so its submissions are counted here, never from before December 16, 2026, when memberships began.',
+    inputs: ['forms_new', 'members_total'],
+    fn: (forms_new, members_total) => {
+      const all = members_total.length && members_total[0].value != null ? members_total[0].value : Infinity;
       const types = {
-        '211633469291458': 'Daily parenting tips & email list', '263077390663059': 'Daily parenting tips & email list',
-        '223105093965153': 'Free webinars', '220482408499362': 'Free webinars',
-        '212272429144047': 'Ask Rabbi Brezak', '263077443557060': 'Free membership sign-up',
-        '263076885508065': 'Appointments (consultation)', '263077212878060': 'Mentor training',
+        '263077390663059': 'Free membership',
       };
       const s = {};
-      forms_new.forEach((f) => { const t = types[f.id]; if (t) { const k = f.days + '|' + t; s[k] = (s[k] || 0) + f.submissions; } });
+      forms_new.forEach((f) => { const t = types[f.id]; if (t) { const k = f.days + '|' + t; s[k] = (s[k] || 0) + Math.min(f.submissions, all); } });
       return Object.entries(s).map(([k, signups]) => ({ days: Number(k.split('|')[0]), type: k.slice(k.indexOf('|') + 1), signups })).sort((a, b) => b.signups - a.signups);
     },
   });
 
   dash.calc('signup_total', {
-    title: 'Total free sign-ups',
-    description: 'All submissions of the free sign-up forms.',
+    title: 'Total free memberships',
+    description: 'Everyone who registered for a free membership in the time range.',
     inputs: ['signups'],
     fn: (signups) => [1, 7, 30, 90].map((days) => ({ days, metric: 'signups', value: signups.filter((r) => r.days === days).reduce((s, r) => s + r.signups, 0) })),
   });
 
+  dash.calc('webinar_range', {
+    title: 'Webinars sold per time range',
+    description: 'Each webinar sold in each time range (1, 7, 30 or 90 days back from today), with how many and the money paid.',
+    inputs: ['webinar_sales'],
+    fn: (webinar_sales) => {
+      const now = Date.now();
+      return [1, 7, 30, 90].flatMap((days) => {
+        const s = {};
+        webinar_sales.filter((r) => Date.parse(r.date + 'T23:59:59Z') >= now - days * 864e5).forEach((r) => { const k = String(r.webinar); s[k] = s[k] || { days, webinar: k, sold: 0, revenue_usd: 0 }; s[k].sold += Number(r.sold) || 0; s[k].revenue_usd += Number(r.revenue_usd) || 0; });
+        return Object.values(s);
+      });
+    },
+  });
+
   dash.calc('webinar_revenue', {
     title: 'Money in from webinars',
-    description: 'Adds up the amount paid for every webinar sold since Nov 8.',
-    inputs: ['webinars_sold'],
-    fn: (webinars_sold) => [{ metric: 'revenue', value: webinars_sold.reduce((s, r) => s + (Number(r.revenue_usd) || 0), 0) }],
+    description: 'Adds up the money paid for webinars in each time range.',
+    inputs: ['webinar_range'],
+    fn: (webinar_range) => [1, 7, 30, 90].map((days) => ({ days, metric: 'revenue', value: webinar_range.filter((r) => r.days === days).reduce((s, r) => s + r.revenue_usd, 0) })),
+  });
+
+  dash.calc('donation_cats', {
+    title: 'Donations by what they were for',
+    description: 'For each time range (1, 7, 30 or 90 days back from today): how many gifts of each kind and the money they brought in, plus the total.',
+    inputs: ['donations'],
+    fn: (donations) => {
+      const now = Date.now();
+      return [1, 7, 30, 90].flatMap((days) => {
+        const s = {};
+        donations.filter((d) => Date.parse(d.date + 'T23:59:59Z') >= now - days * 864e5).forEach((d) => { const k = String(d.category); s[k] = s[k] || { days, category: k, gifts: 0, amount: 0 }; s[k].gifts += 1; s[k].amount += Number(d.amount_usd) || 0; });
+        const rows = Object.values(s).sort((a, b) => b.amount - a.amount);
+        return rows.concat([{ days, category: 'All donations', gifts: rows.reduce((t, r) => t + r.gifts, 0), amount: rows.reduce((t, r) => t + r.amount, 0) }]);
+      });
+    },
+  });
+
+  dash.calc('donation_list', {
+    title: 'Each donation per time range',
+    description: 'Every donation in each time range (1, 7, 30 or 90 days back from today), newest first.',
+    inputs: ['donations'],
+    fn: (donations) => {
+      const now = Date.now();
+      return [1, 7, 30, 90].flatMap((days) => donations.filter((d) => Date.parse(d.date + 'T23:59:59Z') >= now - days * 864e5).sort((a, b) => String(b.date).localeCompare(String(a.date))).map((d, i) => ({ days, key: days + '-' + i, date: String(d.date), category: String(d.category), for: String(d.for || ''), amount_usd: Number(d.amount_usd) || 0 })));
+    },
   });
 
   dash.calc('buy_kpis', {
@@ -655,17 +760,17 @@
     el.replaceChildren(...kids);
   });
   dash.draw('saletip', (el) => {
-    const p = dash.data('purchases'), w = dash.data('webinars_sold');
+    const p = dash.data('purchases'), w = dash.data('webinar_range');
     if (p.status !== 'ok') { el.replaceChildren(tipNone('Loading…')); return; }
     const rows = pick(p.data).filter((r) => r.orders > 0);
     const kids = [tipHead('What was sold · ' + (window.apWords[Number(dash.params().days) || 30]))];
     if (!rows.length) kids.push(tipNone('No sales yet.'));
     rows.forEach((r) => {
       kids.push(tipRow(r.product, F.int(r.orders)));
-      if (r.product === 'Webinars' && w.status === 'ok' && w.data.length) {
-        kids.push(tipHead('Webinars sold · since Nov 8'));
+      if (r.product === 'Webinars' && w.status === 'ok' && pick(w.data).length) {
+        kids.push(tipHead('Which webinars'));
         const sub = document.createElement('div'); sub.className = 'ap-tip-sub';
-        w.data.slice().sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0)).forEach((x) => {
+        pick(w.data).slice().sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0)).forEach((x) => {
           const n = Number(x.sold) || 0; const $ = x.revenue_usd != null ? ' · ' + d3.format('$,.2f')(Number(x.revenue_usd)) : '';
           sub.append(tipRow(String(x.webinar), F.int(n) + $));
         });
@@ -673,15 +778,16 @@
       }
     });
     const m = dash.data('webinar_revenue');
-    if (m.status === 'ok' && m.data.length && m.data[0].value > 0) kids.push(tipRow('Total money in (webinars)', F.usd(m.data[0].value), 'ap-tip-total'));
+    const mr = m.status === 'ok' ? pick(m.data)[0] : null;
+    if (mr && mr.value > 0) kids.push(tipRow('Total money in (webinars)', F.usd(mr.value), 'ap-tip-total'));
     el.replaceChildren(...kids);
   });
   dash.draw('signtip', (el) => {
     const s = dash.data('signups');
     if (s.status !== 'ok') { el.replaceChildren(tipNone('Loading…')); return; }
     const rows = pick(s.data).filter((r) => r.signups > 0);
-    const kids = [tipHead('What people signed up for · ' + (window.apWords[Number(dash.params().days) || 30]))];
-    if (!rows.length) kids.push(tipNone('No sign-ups yet.'));
+    const kids = [tipHead('Free memberships · ' + (window.apWords[Number(dash.params().days) || 30]))];
+    if (!rows.length) kids.push(tipNone('No free memberships yet.'));
     rows.forEach((r) => kids.push(tipRow(r.type, F.int(r.signups))));
     el.replaceChildren(...kids);
   });
@@ -689,20 +795,52 @@
   dash.draw('salesince', (el) => {
     const d = dash.data('forms_new'); const days = Number(dash.params().days) || 30;
     const rows = d.status === 'ok' ? d.data.filter((r) => r.days === days) : [];
-    if (rows.some((r) => r.exact === false)) { el.hidden = false; el.textContent = 'Not ready yet: there is no saved total from ' + (days === 1 ? '24 hours' : days + ' days') + ' ago. It fills in after the next updates (twice a day).'; return; }
+    const inexact = rows.find((r) => r.exact === false);
+    if (inexact && !isNaN(new Date(inexact.since))) { el.hidden = false; el.textContent = 'Counting from ' + d3.utcFormat('%b %-d')(new Date(inexact.since)) + ', the closest saved total to ' + (days === 1 ? '24 hours' : days + ' days') + ' ago.'; return; }
     const since = rows.length ? new Date(rows[0].since) : null;
     const late = since && !isNaN(since) && (Date.now() - since.getTime()) < (days - 0.75) * 864e5;
     const early = since && !isNaN(since) && (Date.now() - since.getTime()) > (days + 1.5) * 864e5;
     el.hidden = !early && !late;
     el.textContent = early ? 'Counting from ' + d3.utcFormat('%b %-d')(since) + ', the oldest saved total.' : late ? 'Counting from ' + d3.utcFormat('%b %-d, %H:%M')(since) + ' UTC.' : '';
   });
+  // ---------- donations ----------
+  const DON_KINDS = ['Tip sponsorship', 'Video production', 'Support our mission', 'General donation'];
+  const donDay = (s) => d3.utcFormat('%b %-d')(new Date(s + 'T12:00:00Z'));
+  const donRows = () => {
+    const d = dash.data('donation_cats'); if (d.status !== 'ok') return null;
+    const got = pick(d.data);
+    return DON_KINDS.map((k) => got.find((r) => r.category === k) || { category: k, gifts: 0, amount: 0 })
+      .concat(got.filter((r) => !DON_KINDS.includes(r.category) && r.category !== 'All donations'));
+  };
+  dash.draw('donatelist', (el) => {
+    const rows = donRows(); if (!rows) { el.replaceChildren(); return; }
+    barList(el, rows.map((r) => ({ label: r.category, value: r.amount, note: F.int(r.gifts) + (r.gifts === 1 ? ' gift' : ' gifts') })), { fmt: F.usd, color: 4 });
+  });
+  dash.draw('donaterows', (el) => {
+    const d = dash.data('donation_list'); el.replaceChildren(); if (d.status !== 'ok') return;
+    pick(d.data).forEach((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.key);
+      [[donDay(r.date), ''], [r.category + (r.for && r.for !== r.category ? ' · ' + r.for : ''), ''], [F.usd(r.amount_usd), 'r']].forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.appendChild(td); });
+      el.appendChild(tr);
+    });
+  });
+  dash.draw('donatetip', (el) => {
+    const rows = donRows(); const l = dash.data('donation_list');
+    if (!rows) { el.replaceChildren(tipNone('Loading…')); return; }
+    const kids = [tipHead('Donations · ' + window.apWords[Number(dash.params().days) || 30])];
+    rows.forEach((r) => kids.push(tipRow(r.category, r.gifts ? F.int(r.gifts) + ' · ' + F.usd(r.amount) : '0')));
+    const list = l.status === 'ok' ? pick(l.data).slice(0, 6) : [];
+    if (list.length) { kids.push(tipHead('Latest')); const s = document.createElement('div'); s.className = 'ap-tip-sub'; list.forEach((r) => s.append(tipRow(donDay(r.date) + ' · ' + r.category, F.usd(r.amount_usd)))); kids.push(s); }
+    el.replaceChildren(...kids);
+  });
+
   dash.draw('buylist', (el) => {
     const d = dash.data('purchases'); if (d.status !== 'ok') { el.replaceChildren(); return; }
     barList(el, pick(d.data).map((r) => ({ label: r.product, value: r.orders })), { fmt: F.int, color: 4 });
   });
   dash.draw('websold', (el) => {
-    const d = dash.data('webinars_sold'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-    const rows = d.data.map((r) => ({ label: String(r.webinar), value: Number(r.sold) || 0, note: r.revenue_usd != null ? d3.format('$,.2f')(Number(r.revenue_usd)) : '' })).sort((x, y) => y.value - x.value);
+    const d = dash.data('webinar_range'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const rows = pick(d.data).map((r) => ({ label: String(r.webinar), value: Number(r.sold) || 0, note: r.revenue_usd != null ? d3.format('$,.2f')(Number(r.revenue_usd)) : '' })).sort((x, y) => y.value - x.value);
     barList(el, rows, { fmt: F.int, color: 4 });
   });
   dash.draw('signlist', (el) => {

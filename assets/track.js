@@ -1,7 +1,9 @@
 /* Visitor tracking (PostHog) — feeds the Website Traffic Dashboard.
    Records page views, clicks, time on page, scroll depth and heatmaps,
    plus a few named events: buy / book / donate / membership-plan clicks,
-   webinar cards hovered for 1s+, and time spent in each page section. */
+   webinar cards hovered for 1s+, and time spent in each page section.
+   Signed-in members also send member_visit with a code made from their account id
+   (the same on all their devices), never their name or email. */
 /* Not counted: test copies (anything but chinuch-lifelines.org), and any device
    that opened the site once with ?notrack=1 (undo with ?notrack=0). */
 var CL_SKIP_TRACKING = (function () {
@@ -56,6 +58,26 @@ posthog.init('phc_qAaCJG8D3WqSuaPc2SvsgXEy3zPe7giEopGRmeMkZRp3', {
       webinar: webinarOf(a), plan: a.dataset.plan || null, form_id: m ? m[1] : null
     });
   }, true);
+
+  // Member visits (Members box on the dashboard). assets/account.js and join.js call
+  // trackMember(account id) on sign-in and trackMember(null) on sign-out.
+  function memberId() {
+    try { return (localStorage.getItem('cl_member') && localStorage.getItem('cl_mid')) || (sessionStorage.getItem('cl_member') && sessionStorage.getItem('cl_mid')) || null; } catch (e) { return null; }
+  }
+  function memberVisit(id) { posthog.capture('member_visit', { member_id: id, page: page }); }
+  window.trackMember = async function (uid) {
+    try {
+      if (!uid) { localStorage.removeItem('cl_mid'); sessionStorage.removeItem('cl_mid'); return; }
+      var had = memberId();
+      var hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('cl-member:' + uid));
+      var id = Array.from(new Uint8Array(hash).slice(0, 8), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      var store = localStorage.getItem('cl_member') ? localStorage : sessionStorage.getItem('cl_member') ? sessionStorage : null;
+      if (!store) return; // signed out meanwhile
+      store.setItem('cl_mid', id);
+      if (id !== had) memberVisit(id);
+    } catch (e) {}
+  };
+  if (memberId()) memberVisit(memberId());
 
   // Webinar "See more" opened
   document.addEventListener('toggle', function (e) {
