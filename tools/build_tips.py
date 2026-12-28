@@ -1,5 +1,5 @@
 """Makes the share page of every tip (tip/01.html ...) from the list in tips.html,
-adds the Share / Embed buttons to new tips in that list, and makes the share page
+adds the Share / Download / Embed buttons to new tips in that list, and makes the share page
 of the free video on the main page (MAIN_VIDEO below, Share only).
 Run after adding a tip:  python3 tools/build_tips.py"""
 import html, pathlib, re
@@ -79,7 +79,7 @@ def one(match):
     write(no, title, poster, label='Parenting Made Easier · Tip ' + no,
           player='<video controls playsinline preload="none" poster="../%s"><source src="../%s" type="video/mp4"></video>' % (poster, video))
     if 'class="share"' not in tip:
-        buttons = '          <div class="share" data-tip="%s" data-title="%s"><button type="button">Share</button><button type="button" data-embed>Embed</button></div>\n' % (no, title)
+        buttons = '          <div class="share" data-tip="%s" data-title="%s"><button type="button">Share</button><a href="%s" download="Chinuch LifeLines - %s" aria-label="Download Tip %s: %s">Download</a><button type="button" data-embed>Embed</button></div>\n' % (no, title, video, video.split('?')[0].split('/')[-1], no, title)
         tip = re.sub(r'(<span class="len">.*?</span>\n)', lambda m: m.group(1) + buttons, tip)
     return tip
 
