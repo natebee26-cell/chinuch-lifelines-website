@@ -3,9 +3,13 @@ html { overflow-x: clip; } /* no sideways scroll when the browser always shows a
 .login { box-sizing: border-box; min-width: 80px; padding: 9px 12px; border-radius: 999px; background: var(--yellow); color: var(--green-deep); font-weight: 600; font-size: .92rem; text-align: center; white-space: nowrap; transition: transform .1s ease-out; }
 .login:active { transform: scale(.97); }
 /* Logo, menu and button stay on one line at every width */
-@media (min-width: 1341px) and (max-width: 1560px) { .nav { gap: 18px; } .nav ul { gap: 8px 14px; font-size: .88rem; } .nav .brand img { max-width: calc(100vw - 917px); } }
-@media (min-width: 1101px) and (max-width: 1340px) { .nav { gap: 14px; } .nav ul { gap: 8px 10px; font-size: .82rem; } .nav .brand img { max-width: calc(100vw - 849px); } }
-@media (min-width: 961px) and (max-width: 1100px) { .nav { gap: 14px; } .nav ul { gap: 8px; font-size: .78rem; } .nav .brand img { max-width: calc(100vw - 800px); } .login { padding: 9px 10px; font-size: .82rem; } }
+@media (min-width: 961px) { .nav ul { margin-right: 6px; } } /* same space before the button as between the tabs */
+.nav ul li { position: relative; }
+.nav ul li + li::before { content: ""; position: absolute; left: calc(var(--tab-gap, 20px) / -2); top: 50%; width: 1px; height: 1em; margin-top: -.5em; background: rgba(255,255,255,.35); } /* thin line between the tabs */
+@media (min-width: 1561px) { .nav ul { --tab-gap: 32px; gap: 8px var(--tab-gap); font-size: 1.1rem; } }
+@media (min-width: 1341px) and (max-width: 1560px) { .nav { gap: 18px; } .nav ul { --tab-gap: 25px; gap: 8px var(--tab-gap); font-size: 1.02rem; } .nav .brand img { max-width: calc(100vw - 917px); } }
+@media (min-width: 1101px) and (max-width: 1340px) { .nav { gap: 14px; } .nav ul { --tab-gap: 18px; gap: 8px var(--tab-gap); font-size: .94rem; } .nav .brand img { max-width: calc(100vw - 849px); } }
+@media (min-width: 961px) and (max-width: 1100px) { .nav { gap: 14px; } .nav ul { --tab-gap: 14px; gap: 8px var(--tab-gap); font-size: .88rem; } .nav .brand img { max-width: calc(100vw - 800px); } .login { padding: 9px 10px; font-size: .82rem; } }
 @media (max-width: 430px) {
   .nav { padding-left: 14px; padding-right: 14px; gap: 8px; }
   .nav-right { gap: 8px; }
